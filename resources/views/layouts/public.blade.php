@@ -63,15 +63,7 @@
           <a href="{{ route('login') }}" class="btn btn-ghost btn-sm hide-mobile">Masuk Admin</a>
         @endauth
 
-        @if(request()->routeIs('home'))
-          <button type="button" class="btn btn-primary btn-sm cart-trigger" id="openCartBtn" aria-label="Buka keranjang pesanan">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span>Pesanan</span>
-            <span class="cart-badge" id="cartCount">0</span>
-          </button>
-        @else
-          <a href="{{ route('contact.index') }}" class="btn btn-primary btn-sm hide-mobile">Hubungi Kami</a>
-        @endif
+        <a href="{{ route('contact.index') }}" class="btn btn-primary btn-sm hide-mobile">Hubungi Kami</a>
 
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">
           <span></span><span></span><span></span>

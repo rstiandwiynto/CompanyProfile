@@ -476,10 +476,10 @@
   }
 
   function renderCart() {
-    if (!cartCount || !cartItemsList || !cartSubtotal || !cartTotal) return;
+    if (!cartItemsList || !cartSubtotal || !cartTotal) return;
 
     const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
-    cartCount.textContent = totalCount;
+    if (cartCount) cartCount.textContent = totalCount;
 
     if (state.cart.length === 0) {
       cartItemsList.innerHTML = `<div class="empty-state"><p>Keranjang pesanan masih kosong. Pilih Roti'O hangat favoritmu terlebih dahulu.</p></div>`;
