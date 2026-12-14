@@ -23,6 +23,7 @@ class UpdateWebsiteSettingRequest extends FormRequest
             'address' => ['nullable', 'string', 'max:1000'],
             'email' => ['nullable', 'string', 'email', 'max:150'],
             'phone' => ['nullable', 'string', 'max:30'],
+            'whatsapp_url' => ['nullable', 'url', 'max:255'],
             'operational_hours' => ['nullable', 'string', 'max:120'],
             'instagram_url' => ['nullable', 'url', 'max:255'],
             'tiktok_url' => ['nullable', 'url', 'max:255'],

@@ -54,10 +54,16 @@
         </div>
 
         <div class="form-group">
-          <label for="phone">Nomor Telepon / WhatsApp</label>
+          <label for="phone">Nomor Telepon / WA</label>
           <input id="phone" type="text" name="phone" value="{{ old('phone', $setting->phone) }}" />
           @error('phone')<small class="field-error">{{ $message }}</small>@enderror
         </div>
+      </div>
+
+      <div class="form-group">
+        <label for="whatsapp_url">URL WhatsApp Resmi</label>
+        <input id="whatsapp_url" type="url" name="whatsapp_url" value="{{ old('whatsapp_url', $setting->whatsapp_url) }}" placeholder="https://api.whatsapp.com/send?phone=6281318999227" />
+        @error('whatsapp_url')<small class="field-error">{{ $message }}</small>@enderror
       </div>
 
       <div class="form-grid-2">

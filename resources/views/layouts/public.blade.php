@@ -144,7 +144,14 @@
         <ul class="contact-list">
           <li><strong>Kantor Pusat:</strong> {{ $siteSetting->address ?? 'Jakarta Barat, Indonesia' }}</li>
           <li><strong>Email:</strong> {{ $siteSetting->email ?? 'karirrotio@gmail.com' }}</li>
-          <li><strong>Telepon / WA:</strong> {{ $siteSetting->phone ?? '0813-1899-9227' }}</li>
+          <li>
+            <strong>Telepon / WA:</strong>
+            @if($siteSetting?->whatsapp_url)
+              <a href="{{ $siteSetting->whatsapp_url }}" target="_blank" rel="noopener noreferrer">{{ $siteSetting->phone ?? '0813-1899-9227' }}</a>
+            @else
+              {{ $siteSetting->phone ?? '0813-1899-9227' }}
+            @endif
+          </li>
           <li><strong>Jam Oven:</strong> {{ $siteSetting->operational_hours ?? '07.00 – 22.00 WIB' }}</li>
         </ul>
       </div>

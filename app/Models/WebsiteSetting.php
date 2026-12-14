@@ -18,6 +18,7 @@ class WebsiteSetting extends Model
         'address',
         'email',
         'phone',
+        'whatsapp_url',
         'operational_hours',
         'instagram_url',
         'tiktok_url',

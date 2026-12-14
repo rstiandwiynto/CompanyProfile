@@ -426,6 +426,9 @@
           </ul>
 
           <div class="social-links-row">
+            @if($siteSetting?->whatsapp_url)
+              <a href="{{ $siteSetting->whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">WhatsApp</a>
+            @endif
             @if($siteSetting?->instagram_url)
               <a href="{{ $siteSetting->instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
             @endif

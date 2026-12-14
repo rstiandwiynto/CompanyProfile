@@ -24,7 +24,14 @@
 
           <ul class="inquiry-benefits">
             <li>📍 Alamat: {{ $siteSetting->address ?? 'Jl. Semanan Raya No. 27, Kalideres, Jakarta Barat' }}</li>
-            <li>📞 Telepon / WA: {{ $siteSetting->phone ?? '0813-1899-9227' }}</li>
+            <li>
+              📞 Telepon / WA:
+              @if($siteSetting?->whatsapp_url)
+                <a href="{{ $siteSetting->whatsapp_url }}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">{{ $siteSetting->phone ?? '0813-1899-9227' }}</a>
+              @else
+                {{ $siteSetting->phone ?? '0813-1899-9227' }}
+              @endif
+            </li>
             <li>✉️ Email: {{ $siteSetting->email ?? 'karirrotio@gmail.com' }}</li>
             <li>🕒 Jam Layanan: {{ $siteSetting->operational_hours ?? '07.00 – 22.00 WIB' }}</li>
           </ul>
@@ -32,6 +39,9 @@
           <div style="margin-top: 1.5rem;">
             <strong style="display: block; margin-bottom: 0.4rem; color: var(--coffee-950);">Ikuti Media Sosial Resmi Kami:</strong>
             <div class="social-links-row">
+              @if($siteSetting?->whatsapp_url)
+                <a href="{{ $siteSetting->whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">WhatsApp</a>
+              @endif
               @if($siteSetting?->instagram_url)
                 <a href="{{ $siteSetting->instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">Instagram</a>
               @endif
