@@ -22,8 +22,6 @@ class WebsiteSetting extends Model
         'operational_hours',
         'instagram_url',
         'tiktok_url',
-        'facebook_url',
-        'youtube_url',
         'website_url',
         'announcement_text',
     ];

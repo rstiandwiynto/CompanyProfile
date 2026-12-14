@@ -48,12 +48,6 @@
               @if($siteSetting?->tiktok_url)
                 <a href="{{ $siteSetting->tiktok_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok</a>
               @endif
-              @if($siteSetting?->facebook_url)
-                <a href="{{ $siteSetting->facebook_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook</a>
-              @endif
-              @if($siteSetting?->youtube_url)
-                <a href="{{ $siteSetting->youtube_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">YouTube</a>
-              @endif
               @if($siteSetting?->website_url)
                 <a href="{{ $siteSetting->website_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">rotio.id</a>
               @endif

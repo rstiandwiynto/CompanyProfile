@@ -2,6 +2,10 @@
 
 @section('title', ($siteSetting->site_name ?? "Roti'O") . ' Indonesia — ' . ($sharedProfile->tagline ?? 'Harum Kopinya Menggoda, Hangatnya Selalu Dinanti'))
 
+@push('styles')
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+@endpush
+
 @section('content')
   <!-- Hero Section -->
   <section class="hero" id="beranda">
@@ -404,7 +408,12 @@
             <option value="Mal">Mal &amp; Pusat Kota</option>
             <option value="Rumah Sakit">Rumah Sakit</option>
           </select>
+          <button type="button" class="btn btn-outline btn-sm" id="resetMapBtn">Reset Peta</button>
         </div>
+      </div>
+
+      <div class="outlet-map-frame">
+        <div id="outletMap" class="outlet-map" aria-label="Peta sebaran gerai Roti'O di Indonesia"></div>
       </div>
 
       <div class="outlet-grid" id="outletGrid"></div>
@@ -434,12 +443,6 @@
             @endif
             @if($siteSetting?->tiktok_url)
               <a href="{{ $siteSetting->tiktok_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok</a>
-            @endif
-            @if($siteSetting?->facebook_url)
-              <a href="{{ $siteSetting->facebook_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook</a>
-            @endif
-            @if($siteSetting?->youtube_url)
-              <a href="{{ $siteSetting->youtube_url }}" target="_blank" rel="noopener noreferrer" class="social-pill">YouTube</a>
             @endif
           </div>
         </div>
@@ -487,7 +490,9 @@
 @endsection
 
 @push('before_scripts')
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     window.ROTIO_MENU_ITEMS = @json($menuItems);
+    window.ROTIO_LOGO_URL = @json($siteSetting?->logo_url ?? asset('assets/images/logo.png'));
   </script>
 @endpush

@@ -52,8 +52,6 @@ class DatabaseSeeder extends Seeder
                 'operational_hours' => '07.00 – 22.00 WIB',
                 'instagram_url' => 'https://www.instagram.com/rotio.indonesia?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==',
                 'tiktok_url' => 'https://www.tiktok.com/@rotio.indonesia',
-                'facebook_url' => 'https://www.facebook.com/rotio.indonesia',
-                'youtube_url' => 'https://www.youtube.com/@rotioindonesia',
                 'website_url' => 'https://www.rotio.id',
                 'announcement_text' => 'Fresh From The Oven! Menghadirkan kehangatan di 700+ gerai PT Sebastian Citra Indonesia.',
             ]

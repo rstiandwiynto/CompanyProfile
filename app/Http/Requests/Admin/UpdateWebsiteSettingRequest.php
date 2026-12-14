@@ -27,8 +27,6 @@ class UpdateWebsiteSettingRequest extends FormRequest
             'operational_hours' => ['nullable', 'string', 'max:120'],
             'instagram_url' => ['nullable', 'url', 'max:255'],
             'tiktok_url' => ['nullable', 'url', 'max:255'],
-            'facebook_url' => ['nullable', 'url', 'max:255'],
-            'youtube_url' => ['nullable', 'url', 'max:255'],
             'website_url' => ['nullable', 'url', 'max:255'],
             'announcement_text' => ['nullable', 'string', 'max:255'],
         ];

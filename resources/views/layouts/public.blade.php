@@ -121,17 +121,14 @@
       <div>
         <h4>Media Sosial</h4>
         <ul>
+          @if($siteSetting?->whatsapp_url)
+            <li><a href="{{ $siteSetting->whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          @endif
           @if($siteSetting?->instagram_url)
             <li><a href="{{ $siteSetting->instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           @endif
           @if($siteSetting?->tiktok_url)
             <li><a href="{{ $siteSetting->tiktok_url }}" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-          @endif
-          @if($siteSetting?->facebook_url)
-            <li><a href="{{ $siteSetting->facebook_url }}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-          @endif
-          @if($siteSetting?->youtube_url)
-            <li><a href="{{ $siteSetting->youtube_url }}" target="_blank" rel="noopener noreferrer">YouTube</a></li>
           @endif
           @if($siteSetting?->website_url)
             <li><a href="{{ $siteSetting->website_url }}" target="_blank" rel="noopener noreferrer">Website Resmi</a></li>

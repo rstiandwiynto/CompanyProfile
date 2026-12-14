@@ -93,20 +93,6 @@
         </div>
       </div>
 
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label for="facebook_url">URL Facebook</label>
-          <input id="facebook_url" type="url" name="facebook_url" value="{{ old('facebook_url', $setting->facebook_url) }}" />
-          @error('facebook_url')<small class="field-error">{{ $message }}</small>@enderror
-        </div>
-
-        <div class="form-group">
-          <label for="youtube_url">URL YouTube</label>
-          <input id="youtube_url" type="url" name="youtube_url" value="{{ old('youtube_url', $setting->youtube_url) }}" />
-          @error('youtube_url')<small class="field-error">{{ $message }}</small>@enderror
-        </div>
-      </div>
-
       <div>
         <button type="submit" class="btn btn-primary">Simpan Pengaturan Website</button>
       </div>

@@ -208,67 +208,244 @@
 
   const OUTLETS = [
     {
+      id: 'st-gambir',
       name: 'Stasiun Gambir — Pintu Selatan',
       city: 'Jakarta Pusat',
       type: 'Stasiun',
       address: 'Area Keberangkatan Selatan Stasiun Gambir, Jl. Medan Merdeka Timur',
-      hours: '05.30 – 22.00 WIB'
+      hours: '05.30 – 22.00 WIB',
+      lat: -6.1767,
+      lng: 106.8306
     },
     {
+      id: 'soetta-t3',
       name: 'Bandara Soekarno-Hatta Terminal 3',
       city: 'Tangerang',
       type: 'Bandara',
       address: 'Area Keberangkatan Domestik Gate 3, Terminal 3 Ultimate',
-      hours: '04.30 – 23.00 WIB'
+      hours: '04.30 – 23.00 WIB',
+      lat: -6.1186,
+      lng: 106.6634
     },
     {
+      id: 'st-kota',
       name: 'Stasiun Kota (Gerai Pertama 2012)',
       city: 'Jakarta Barat',
       type: 'Stasiun',
       address: 'Hall Utama Stasiun Jakarta Kota, Pinangsia, Taman Sari',
-      hours: '06.00 – 21.30 WIB'
+      hours: '06.00 – 21.30 WIB',
+      lat: -6.1376,
+      lng: 106.8146
     },
     {
+      id: 'grand-indo',
       name: 'Grand Indonesia Mall — Lower Ground',
       city: 'Jakarta Pusat',
       type: 'Mal',
       address: 'West Mall Lantai LG, Jl. M.H. Thamrin No.1',
-      hours: '10.00 – 22.00 WIB'
+      hours: '10.00 – 22.00 WIB',
+      lat: -6.1951,
+      lng: 106.8209
     },
     {
-      name: 'Stasiun Bandung — Hall Utara',
-      city: 'Bandung',
-      type: 'Stasiun',
-      address: 'Jl. Kebon Kawung No.43, Pasir Kaliki, Cicendo',
-      hours: '05.30 – 22.00 WIB'
-    },
-    {
-      name: 'Stasiun Tugu Yogyakarta',
-      city: 'Yogyakarta',
-      type: 'Stasiun',
-      address: 'Jl. Margo Utomo No.1, Sosromenduran, Gedong Tengen',
-      hours: '05.30 – 22.00 WIB'
-    },
-    {
-      name: 'Tunjungan Plaza 3 Surabaya',
-      city: 'Surabaya',
-      type: 'Mal',
-      address: 'Lantai LG Jl. Jenderal Basuki Rachmat No.8-12',
-      hours: '10.00 – 22.00 WIB'
-    },
-    {
+      id: 'rscm',
       name: 'RSUPN Dr. Cipto Mangunkusumo',
       city: 'Jakarta Pusat',
       type: 'Rumah Sakit',
       address: 'Area Lobby Utama RSCM Kencana, Jl. Diponegoro No.71',
-      hours: '07.00 – 21.00 WIB'
+      hours: '07.00 – 21.00 WIB',
+      lat: -6.1972,
+      lng: 106.8473
     },
     {
+      id: 'st-bandung',
+      name: 'Stasiun Bandung — Hall Utara',
+      city: 'Bandung',
+      type: 'Stasiun',
+      address: 'Jl. Kebon Kawung No.43, Pasir Kaliki, Cicendo',
+      hours: '05.30 – 22.00 WIB',
+      lat: -6.9126,
+      lng: 107.6024
+    },
+    {
+      id: 'st-semarang',
+      name: 'Stasiun Semarang Tawang',
+      city: 'Semarang',
+      type: 'Stasiun',
+      address: 'Jl. Taman Tawang No.1, Tanjung Mas, Semarang Utara',
+      hours: '05.30 – 22.00 WIB',
+      lat: -6.9647,
+      lng: 110.4278
+    },
+    {
+      id: 'st-tugu',
+      name: 'Stasiun Tugu Yogyakarta',
+      city: 'Yogyakarta',
+      type: 'Stasiun',
+      address: 'Jl. Margo Utomo No.1, Sosromenduran, Gedong Tengen',
+      hours: '05.30 – 22.00 WIB',
+      lat: -7.7892,
+      lng: 110.3635
+    },
+    {
+      id: 'tunjungan-plaza',
+      name: 'Tunjungan Plaza 3 Surabaya',
+      city: 'Surabaya',
+      type: 'Mal',
+      address: 'Lantai LG Jl. Jenderal Basuki Rachmat No.8-12',
+      hours: '10.00 – 22.00 WIB',
+      lat: -7.2624,
+      lng: 112.7392
+    },
+    {
+      id: 'bandara-ngurah-rai',
+      name: 'Bandara Internasional I Gusti Ngurah Rai',
+      city: 'Badung / Bali',
+      type: 'Bandara',
+      address: 'Area Keberangkatan Domestik, Tuban, Kuta, Bali',
+      hours: '05.00 – 23.00 WITA',
+      lat: -8.7467,
+      lng: 115.1668
+    },
+    {
+      id: 'banda-aceh',
+      name: 'Suzuya Mall Banda Aceh',
+      city: 'Banda Aceh',
+      type: 'Mal',
+      address: 'Jl. Teuku Umar, Seutui, Kec. Baiturrahman, Banda Aceh',
+      hours: '10.00 – 22.00 WIB',
+      lat: 5.5432,
+      lng: 95.3175
+    },
+    {
+      id: 'kualanamu',
       name: 'Bandara Internasional Kualanamu',
       city: 'Medan / Deli Serdang',
       type: 'Bandara',
       address: 'Lantai 2 Area Check-in Domestik Bandara Kualanamu',
-      hours: '05.00 – 22.30 WIB'
+      hours: '05.00 – 22.30 WIB',
+      lat: 3.6422,
+      lng: 98.8853
+    },
+    {
+      id: 'pekanbaru',
+      name: 'SKA Mall Pekanbaru',
+      city: 'Pekanbaru',
+      type: 'Mal',
+      address: 'Jl. Soekarno-Hatta, Delima, Kec. Tampan, Pekanbaru',
+      hours: '10.00 – 22.00 WIB',
+      lat: 0.4987,
+      lng: 101.4184
+    },
+    {
+      id: 'padang',
+      name: 'Bandara Internasional Minangkabau',
+      city: 'Padang',
+      type: 'Bandara',
+      address: 'Terminal Penumpang Bandara Minangkabau, Padang Pariaman',
+      hours: '05.30 – 22.00 WIB',
+      lat: -0.7868,
+      lng: 100.2806
+    },
+    {
+      id: 'palembang',
+      name: 'Palembang Icon Mall',
+      city: 'Palembang',
+      type: 'Mal',
+      address: 'Jl. POM IX, Lorok Pakjo, Ilir Barat I, Palembang',
+      hours: '10.00 – 22.00 WIB',
+      lat: -2.9765,
+      lng: 104.7429
+    },
+    {
+      id: 'pontianak',
+      name: 'Ayani Mega Mall Pontianak',
+      city: 'Pontianak',
+      type: 'Mal',
+      address: 'Jl. Jenderal Ahmad Yani No.4, Pontianak Selatan',
+      hours: '10.00 – 22.00 WIB',
+      lat: -0.0518,
+      lng: 109.3461
+    },
+    {
+      id: 'banjarmasin',
+      name: 'Duta Mall Banjarmasin',
+      city: 'Banjarmasin',
+      type: 'Mal',
+      address: 'Jl. Ahmad Yani KM 2, Sungai Baru, Banjarmasin Tengah',
+      hours: '10.00 – 22.00 WITA',
+      lat: -3.3237,
+      lng: 114.6025
+    },
+    {
+      id: 'balikpapan',
+      name: 'Bandara Sultan Aji Muhammad Sulaiman Sepinggan',
+      city: 'Balikpapan',
+      type: 'Bandara',
+      address: 'Area Keberangkatan Bandara Sepinggan, Balikpapan Selatan',
+      hours: '05.00 – 22.30 WITA',
+      lat: -1.2683,
+      lng: 116.8945
+    },
+    {
+      id: 'makassar',
+      name: 'Bandara Internasional Sultan Hasanuddin',
+      city: 'Makassar',
+      type: 'Bandara',
+      address: 'Terminal Keberangkatan Bandara Sultan Hasanuddin, Maros',
+      hours: '05.00 – 23.00 WITA',
+      lat: -5.0616,
+      lng: 119.5540
+    },
+    {
+      id: 'manado',
+      name: 'Manado Town Square',
+      city: 'Manado',
+      type: 'Mal',
+      address: 'Jl. Piere Tendean Boulevard, Sario, Manado',
+      hours: '10.00 – 22.00 WITA',
+      lat: 1.4748,
+      lng: 124.8328
+    },
+    {
+      id: 'kendari',
+      name: 'The Park Kendari',
+      city: 'Kendari',
+      type: 'Mal',
+      address: 'Jl. Brigjen M. Yoenoes, Bende, Kec. Kadia, Kendari',
+      hours: '10.00 – 22.00 WITA',
+      lat: -3.9912,
+      lng: 122.5149
+    },
+    {
+      id: 'kupang',
+      name: 'Lippo Plaza Kupang',
+      city: 'Kupang',
+      type: 'Mal',
+      address: 'Jl. Veteran No.1, Fatululi, Kec. Oebobo, Kupang',
+      hours: '10.00 – 22.00 WITA',
+      lat: -10.1632,
+      lng: 123.6012
+    },
+    {
+      id: 'ambon',
+      name: 'Ambon City Center',
+      city: 'Ambon',
+      type: 'Mal',
+      address: 'Jl. Wolter Monginsidi, Passo, Baguala, Ambon',
+      hours: '10.00 – 22.00 WIT',
+      lat: -3.6352,
+      lng: 128.2358
+    },
+    {
+      id: 'jayapura',
+      name: 'Mall Jayapura',
+      city: 'Jayapura',
+      type: 'Mal',
+      address: 'Jl. Sam Ratulangi APO, Bhayangkara, Jayapura Utara',
+      hours: '10.00 – 22.00 WIT',
+      lat: -2.5337,
+      lng: 140.7082
     }
   ];
 
@@ -286,6 +463,12 @@
   const outletGrid = document.getElementById('outletGrid');
   const outletSearchInput = document.getElementById('outletSearchInput');
   const outletTypeSelect = document.getElementById('outletTypeSelect');
+  const outletMapEl = document.getElementById('outletMap');
+  const resetMapBtn = document.getElementById('resetMapBtn');
+
+  let outletMap = null;
+  let outletMarkerLayer = null;
+  const outletMarkerById = new Map();
 
   const productModal = document.getElementById('productModal');
   const modalBody = document.getElementById('modalBody');
@@ -413,6 +596,57 @@
       .join('');
   }
 
+  function initOutletMap() {
+    if (!outletMapEl || typeof window.L === 'undefined') return;
+
+    outletMap = window.L.map(outletMapEl, {
+      center: [-2.2, 117.5],
+      zoom: 5,
+      scrollWheelZoom: false
+    });
+
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(outletMap);
+
+    outletMarkerLayer = window.L.layerGroup().addTo(outletMap);
+  }
+
+  function createRotioMapIcon() {
+    const logoUrl = window.ROTIO_LOGO_URL || '/assets/images/logo.png';
+    return window.L.divIcon({
+      className: '',
+      html: `<div class="rotio-map-pin"><img src="${logoUrl}" alt="Roti'O" /></div>`,
+      iconSize: [34, 34],
+      iconAnchor: [17, 17],
+      popupAnchor: [0, -18]
+    });
+  }
+
+  function renderOutletMapMarkers(outlets) {
+    if (!outletMap || !outletMarkerLayer) return;
+
+    outletMarkerLayer.clearLayers();
+    outletMarkerById.clear();
+
+    const pinIcon = createRotioMapIcon();
+
+    outlets.forEach((o) => {
+      const marker = window.L.marker([o.lat, o.lng], { icon: pinIcon });
+      marker.bindPopup(`
+        <div style="min-width:190px;">
+          <strong style="display:block;font-size:0.95rem;color:#3a1f14;margin-bottom:4px;">${o.name}</strong>
+          <span style="display:inline-block;background:#fff5d6;color:#3a1f14;font-weight:700;font-size:0.72rem;padding:2px 8px;border-radius:999px;margin-bottom:6px;">${o.type} • ${o.city}</span>
+          <p style="margin:0 0 6px;font-size:0.8rem;color:#6f5243;">${o.address}</p>
+          <small style="font-weight:700;color:#1b7f4b;">🕒 ${o.hours}</small>
+        </div>
+      `);
+      marker.addTo(outletMarkerLayer);
+      outletMarkerById.set(o.id, marker);
+    });
+  }
+
   function renderOutlets() {
     if (!outletGrid || !outletSearchInput || !outletTypeSelect) return;
 
@@ -429,6 +663,8 @@
       return matchesType && matchesSearch;
     });
 
+    renderOutletMapMarkers(filtered);
+
     if (filtered.length === 0) {
       outletGrid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1"><p>Tidak ada gerai yang cocok di daftar contoh. Coba kata kunci kota lain seperti <strong>Jakarta</strong>, <strong>Bandung</strong>, atau <strong>Surabaya</strong>.</p></div>`;
       return;
@@ -437,7 +673,7 @@
     outletGrid.innerHTML = filtered
       .map(
         (o, index) => `
-      <article class="outlet-card animate-in" style="animation-delay: ${Math.min(index * 40, 240)}ms;">
+      <article class="outlet-card animate-in" style="animation-delay: ${Math.min(index * 30, 240)}ms;">
         <div class="outlet-top">
           <span class="outlet-type">${o.type}</span>
           <span class="outlet-status">● Buka • Oven Aktif</span>
@@ -446,7 +682,7 @@
         <p>${o.address} — <strong>${o.city}</strong></p>
         <div class="outlet-footer">
           <span>🕒 ${o.hours}</span>
-          <span class="outlet-type">${o.city}</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-focus-outlet="${o.id}">Lihat di Peta</button>
         </div>
       </article>`
       )
@@ -625,7 +861,31 @@
   if (outletSearchInput) outletSearchInput.addEventListener('input', renderOutlets);
   if (outletTypeSelect) outletTypeSelect.addEventListener('change', renderOutlets);
 
+  if (resetMapBtn) {
+    resetMapBtn.addEventListener('click', () => {
+      if (outletMap) {
+        outletMap.flyTo([-2.2, 117.5], 5, { duration: 0.8 });
+        outletMap.closePopup();
+      }
+    });
+  }
+
   document.addEventListener('click', (e) => {
+    const focusOutletBtn = e.target.closest('[data-focus-outlet]');
+    if (focusOutletBtn && outletMap) {
+      const outletId = focusOutletBtn.dataset.focusOutlet;
+      const outlet = OUTLETS.find((o) => o.id === outletId);
+      const marker = outletMarkerById.get(outletId);
+      if (outlet && outletMapEl) {
+        outletMapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        outletMap.flyTo([outlet.lat, outlet.lng], 13, { duration: 0.9 });
+        if (marker) {
+          setTimeout(() => marker.openPopup(), 450);
+        }
+      }
+      return;
+    }
+
     const detailBtn = e.target.closest('[data-detail-id]');
     if (detailBtn) {
       openModal(detailBtn.dataset.detailId);
@@ -692,6 +952,7 @@
   });
 
   renderMenu();
+  initOutletMap();
   renderOutlets();
   initScrollReveal();
   initCountUpStats();
