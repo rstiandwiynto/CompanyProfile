@@ -117,8 +117,8 @@
               <strong>Roti'O Signature Coffee Bun</strong>
               <span class="price-inline">Rp 14.000</span>
             </div>
-            <button type="button" class="btn btn-dark btn-sm quick-add-hero" data-add-id="coffee-bun">
-              + Pesan
+            <button type="button" class="btn btn-dark btn-sm" data-detail-id="coffee-bun">
+              Detail Produk
             </button>
           </div>
         </div>
@@ -353,7 +353,7 @@
               <span class="price-strike">Rp 84.000</span>
               <strong class="price-now">Rp 75.000</strong>
             </div>
-            <button type="button" class="btn btn-primary" data-add-id="box-6">Tambah Paket</button>
+            <a href="#pesan-acara" class="btn btn-primary">Info Paket</a>
           </div>
         </article>
 
@@ -366,7 +366,7 @@
               <span class="price-strike">Rp 38.000</span>
               <strong class="price-now">Rp 32.000</strong>
             </div>
-            <button type="button" class="btn btn-dark" data-add-id="paket-ngopi">Tambah Paket</button>
+            <a href="#gerai" class="btn btn-dark">Cari Gerai</a>
           </div>
         </article>
 
@@ -379,7 +379,7 @@
               <span class="price-strike">Rp 62.000</span>
               <strong class="price-now">Rp 52.000</strong>
             </div>
-            <button type="button" class="btn btn-dark" data-add-id="paket-pastry">Tambah Paket</button>
+            <a href="#gerai" class="btn btn-dark">Cari Gerai</a>
           </div>
         </article>
       </div>

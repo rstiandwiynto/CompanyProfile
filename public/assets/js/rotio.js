@@ -156,12 +156,6 @@
     }
   ];
 
-  const BUNDLE_ITEMS = {
-    'box-6': { id: 'box-6', name: "Box Oleh-Oleh Isi 6 Roti'O", price: 75000 },
-    'paket-ngopi': { id: 'paket-ngopi', name: "Paket Ngopi Hangat (Bun + Kopi'O)", price: 32000 },
-    'paket-pastry': { id: 'paket-pastry', name: 'Pastry Duo Mix + Lychee Tea', price: 52000 }
-  };
-
   const OUTLETS = [
     {
       name: 'Stasiun Gambir — Pintu Selatan',
@@ -230,11 +224,7 @@
 
   const state = {
     category: 'all',
-    search: '',
-    cart: [
-      { id: 'coffee-bun', name: "Roti'O Signature Coffee Bun", price: 14000, qty: 2 }
-    ],
-    promoCode: null
+    search: ''
   };
 
   const menuGrid = document.getElementById('menuGrid');
@@ -247,21 +237,6 @@
   const outletSearchInput = document.getElementById('outletSearchInput');
   const outletTypeSelect = document.getElementById('outletTypeSelect');
 
-  const cartBackdrop = document.getElementById('cartBackdrop');
-  const openCartBtn = document.getElementById('openCartBtn');
-  const closeCartBtn = document.getElementById('closeCartBtn');
-  const cartCount = document.getElementById('cartCount');
-  const cartItemsList = document.getElementById('cartItemsList');
-  const cartSubtotal = document.getElementById('cartSubtotal');
-  const cartTotal = document.getElementById('cartTotal');
-  const discountRow = document.getElementById('discountRow');
-  const appliedPromoName = document.getElementById('appliedPromoName');
-  const cartDiscount = document.getElementById('cartDiscount');
-  const promoCodeInput = document.getElementById('promoCodeInput');
-  const applyPromoBtn = document.getElementById('applyPromoBtn');
-  const checkoutBtn = document.getElementById('checkoutBtn');
-  const selectedOutletCart = document.getElementById('selectedOutletCart');
-
   const productModal = document.getElementById('productModal');
   const modalBody = document.getElementById('modalBody');
   const closeModalBtn = document.getElementById('closeModalBtn');
@@ -271,29 +246,9 @@
   const siteHeader = document.getElementById('siteHeader');
   const backToTopBtn = document.getElementById('backToTopBtn');
   const heroVisualBox = document.getElementById('heroVisualBox');
-  const toastEl = document.getElementById('toast');
-
-  let toastTimer = null;
 
   function formatIDR(num) {
     return 'Rp ' + num.toLocaleString('id-ID');
-  }
-
-  function showToast(message) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.classList.add('is-visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toastEl.classList.remove('is-visible');
-    }, 3000);
-  }
-
-  function pulseCartBadge() {
-    if (!cartCount) return;
-    cartCount.classList.remove('bump');
-    void cartCount.offsetWidth;
-    cartCount.classList.add('bump');
   }
 
   function getIllustrationSVG(type) {
@@ -399,8 +354,7 @@
           <div class="menu-card-footer">
             <strong class="menu-price">${formatIDR(item.price)}</strong>
             <div class="menu-card-actions">
-              <button type="button" class="icon-info-btn" data-detail-id="${item.id}" title="Detail cita rasa" aria-label="Detail ${item.name}">i</button>
-              <button type="button" class="btn btn-primary btn-sm" data-add-id="${item.id}">+ Tambah</button>
+              <button type="button" class="btn btn-primary btn-sm" data-detail-id="${item.id}">Detail Produk</button>
             </div>
           </div>
         </div>
@@ -442,84 +396,11 @@
         <p>${o.address} — <strong>${o.city}</strong></p>
         <div class="outlet-footer">
           <span>🕒 ${o.hours}</span>
-          <button type="button" class="btn btn-ghost btn-sm select-outlet-btn" data-outlet-name="${o.name}">Ambil di Sini</button>
+          <span class="outlet-type">${o.city}</span>
         </div>
       </article>`
       )
       .join('');
-  }
-
-  function addToCart(itemId) {
-    const item = MENU_ITEMS.find((m) => m.id === itemId) || BUNDLE_ITEMS[itemId];
-    if (!item) return;
-
-    const existing = state.cart.find((c) => c.id === item.id);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      state.cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
-    }
-    renderCart();
-    pulseCartBadge();
-    showToast(`${item.name} ditambahkan ke keranjang!`);
-  }
-
-  function updateQty(itemId, delta) {
-    const target = state.cart.find((c) => c.id === itemId);
-    if (!target) return;
-    target.qty += delta;
-    if (target.qty <= 0) {
-      state.cart = state.cart.filter((c) => c.id !== itemId);
-    }
-    renderCart();
-    pulseCartBadge();
-  }
-
-  function renderCart() {
-    if (!cartItemsList || !cartSubtotal || !cartTotal) return;
-
-    const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
-    if (cartCount) cartCount.textContent = totalCount;
-
-    if (state.cart.length === 0) {
-      cartItemsList.innerHTML = `<div class="empty-state"><p>Keranjang pesanan masih kosong. Pilih Roti'O hangat favoritmu terlebih dahulu.</p></div>`;
-    } else {
-      cartItemsList.innerHTML = state.cart
-        .map(
-          (item) => `
-        <div class="cart-item-row">
-          <div class="cart-item-info">
-            <strong>${item.name}</strong>
-            <span>${formatIDR(item.price)} / pcs</span>
-          </div>
-          <div class="qty-controls">
-            <button type="button" data-qty-id="${item.id}" data-delta="-1" aria-label="Kurangi jumlah">−</button>
-            <strong>${item.qty}</strong>
-            <button type="button" data-qty-id="${item.id}" data-delta="1" aria-label="Tambah jumlah">+</button>
-          </div>
-        </div>`
-        )
-        .join('');
-    }
-
-    const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    let discount = 0;
-
-    if (state.promoCode === 'HANGAT15') {
-      discount = Math.round(subtotal * 0.15);
-    } else if (state.promoCode === 'KOPIROTI' && subtotal >= 30000) {
-      discount = 5000;
-    }
-
-    cartSubtotal.textContent = formatIDR(subtotal);
-    if (discount > 0 && discountRow && appliedPromoName && cartDiscount) {
-      discountRow.hidden = false;
-      appliedPromoName.textContent = state.promoCode;
-      cartDiscount.textContent = `- ${formatIDR(discount)}`;
-    } else if (discountRow) {
-      discountRow.hidden = true;
-    }
-    cartTotal.textContent = formatIDR(Math.max(0, subtotal - discount));
   }
 
   function openModal(itemId) {
@@ -539,7 +420,7 @@
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;border-top:1px solid var(--border-warm);">
         <strong style="font-size:1.3rem;color:var(--coffee-900);">${formatIDR(item.price)}</strong>
-        <button type="button" class="btn btn-primary" data-add-id="${item.id}" id="modalAddBtn">+ Tambah ke Pesanan</button>
+        <a href="#gerai" class="btn btn-primary" id="modalOutletsBtn">Lihat Lokasi Gerai</a>
       </div>
     `;
     productModal.classList.add('is-open');
@@ -563,18 +444,6 @@
     if (!productModal) return;
     productModal.classList.remove('is-open');
     productModal.setAttribute('aria-hidden', 'true');
-  }
-
-  function openCart() {
-    if (!cartBackdrop) return;
-    cartBackdrop.classList.add('is-open');
-    cartBackdrop.setAttribute('aria-hidden', 'false');
-  }
-
-  function closeCart() {
-    if (!cartBackdrop) return;
-    cartBackdrop.classList.remove('is-open');
-    cartBackdrop.setAttribute('aria-hidden', 'true');
   }
 
   function initScrollReveal() {
@@ -707,16 +576,15 @@
   if (outletTypeSelect) outletTypeSelect.addEventListener('change', renderOutlets);
 
   document.addEventListener('click', (e) => {
-    const addBtn = e.target.closest('[data-add-id]');
-    if (addBtn) {
-      addToCart(addBtn.dataset.addId);
-      if (addBtn.id === 'modalAddBtn') closeModal();
-      return;
-    }
-
     const detailBtn = e.target.closest('[data-detail-id]');
     if (detailBtn) {
       openModal(detailBtn.dataset.detailId);
+      return;
+    }
+
+    const outletsBtn = e.target.closest('#modalOutletsBtn');
+    if (outletsBtn) {
+      closeModal();
       return;
     }
 
@@ -727,49 +595,8 @@
         galleryTrigger.dataset.galleryTitle || '',
         galleryTrigger.dataset.galleryDesc || ''
       );
-      return;
-    }
-
-    const qtyBtn = e.target.closest('[data-qty-id]');
-    if (qtyBtn) {
-      updateQty(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta));
-      return;
-    }
-
-    const copyPromoBtn = e.target.closest('[data-copy-promo]');
-    if (copyPromoBtn) {
-      const code = copyPromoBtn.dataset.copyPromo;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(code).catch(() => {});
-      }
-      if (promoCodeInput) promoCodeInput.value = code;
-      state.promoCode = code;
-      renderCart();
-      showToast(`Kode promo ${code} disalin & siap dipakai!`);
-      return;
-    }
-
-    const outletBtn = e.target.closest('.select-outlet-btn');
-    if (outletBtn && selectedOutletCart) {
-      const name = outletBtn.dataset.outletName;
-      const hasOption = Array.from(selectedOutletCart.options).some((opt) => opt.value === name);
-      if (!hasOption) {
-        const opt = new Option(name, name);
-        selectedOutletCart.add(opt);
-      }
-      selectedOutletCart.value = name;
-      openCart();
-      showToast(`Gerai pengambilan diatur ke ${name}`);
     }
   });
-
-  if (openCartBtn) openCartBtn.addEventListener('click', openCart);
-  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
-  if (cartBackdrop) {
-    cartBackdrop.addEventListener('click', (e) => {
-      if (e.target === cartBackdrop) closeCart();
-    });
-  }
 
   if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
   if (productModal) {
@@ -781,40 +608,8 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal();
-      closeCart();
     }
   });
-
-  if (applyPromoBtn && promoCodeInput) {
-    applyPromoBtn.addEventListener('click', () => {
-      const code = promoCodeInput.value.trim().toUpperCase();
-      if (code === 'HANGAT15' || code === 'KOPIROTI') {
-        state.promoCode = code;
-        renderCart();
-        showToast(`Promo ${code} berhasil diterapkan!`);
-      } else {
-        state.promoCode = null;
-        renderCart();
-        showToast('Kode tidak valid. Coba gunakan HANGAT15.');
-      }
-    });
-  }
-
-  if (checkoutBtn && selectedOutletCart) {
-    checkoutBtn.addEventListener('click', () => {
-      if (state.cart.length === 0) {
-        showToast('Tambahkan minimal 1 produk sebelum konfirmasi.');
-        return;
-      }
-      const outlet = selectedOutletCart.value;
-      showToast(`Pesanan hangat dikonfirmasi untuk pengambilan di ${outlet}!`);
-      state.cart = [];
-      state.promoCode = null;
-      if (promoCodeInput) promoCodeInput.value = '';
-      renderCart();
-      closeCart();
-    });
-  }
 
   if (mobileMenuBtn && mobileNav) {
     mobileMenuBtn.addEventListener('click', () => {
@@ -848,7 +643,6 @@
 
   renderMenu();
   renderOutlets();
-  renderCart();
   initScrollReveal();
   initCountUpStats();
   initHeroParallax();

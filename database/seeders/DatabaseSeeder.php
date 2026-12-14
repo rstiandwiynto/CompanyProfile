@@ -53,7 +53,7 @@ class DatabaseSeeder extends Seeder
                 'facebook_url' => 'https://www.facebook.com/rotio.indonesia',
                 'youtube_url' => 'https://www.youtube.com/@rotioindonesia',
                 'website_url' => 'https://www.rotio.id',
-                'announcement_text' => 'Fresh From The Oven! Gunakan kode HANGAT15 untuk promo spesial di gerai pilihan PT Sebastian Citra Indonesia.',
+                'announcement_text' => 'Fresh From The Oven! Menghadirkan kehangatan di 700+ gerai PT Sebastian Citra Indonesia.',
             ]
         );
 

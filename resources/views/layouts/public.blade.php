@@ -18,7 +18,6 @@
       <p class="top-bar-text">
         <span class="pulse-dot" aria-hidden="true"></span>
         <span>{{ $siteSetting->announcement_text ?? 'Fresh From The Oven! Hadir hangat di seluruh Indonesia.' }}</span>
-        <button type="button" class="promo-chip" data-copy-promo="HANGAT15" title="Klik untuk salin kode">HANGAT15</button>
       </p>
       <div class="top-bar-meta">
         <span>{{ $sharedProfile->outlets_count ?? '700+' }} Gerai di {{ $sharedProfile->cities_count ?? '110+' }} Kota</span>
@@ -163,55 +162,6 @@
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
-
-  <!-- Slide-Over Order Bag Drawer (Homepage) -->
-  @if(request()->routeIs('home'))
-  <aside class="cart-drawer-backdrop" id="cartBackdrop" aria-hidden="true">
-    <div class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-      <div class="cart-header">
-        <div>
-          <h3 id="cartTitle">Keranjang Pesanan</h3>
-          <small>Simulasi pesan ambil di gerai atau antar cepat</small>
-        </div>
-        <button type="button" class="modal-close" id="closeCartBtn" aria-label="Tutup keranjang">&times;</button>
-      </div>
-
-      <div class="cart-outlet-selector">
-        <label for="selectedOutletCart">Ambil di Gerai:</label>
-        <select id="selectedOutletCart">
-          <option value="Stasiun Gambir - Pintu Selatan">Stasiun Gambir - Pintu Selatan</option>
-          <option value="Stasiun Pasar Senen">Stasiun Pasar Senen</option>
-          <option value="Bandara Soekarno-Hatta Terminal 3">Bandara Soekarno-Hatta Terminal 3</option>
-          <option value="Grand Indonesia Mall - LG">Grand Indonesia Mall - LG</option>
-          <option value="Stasiun Bandung - Hall Utara">Stasiun Bandung - Hall Utara</option>
-        </select>
-      </div>
-
-      <div class="cart-items" id="cartItemsList"></div>
-
-      <div class="cart-promo-box">
-        <input type="text" id="promoCodeInput" placeholder="Kode promo (coba: HANGAT15)" aria-label="Masukkan kode promo" />
-        <button type="button" class="btn btn-dark btn-sm" id="applyPromoBtn">Pakai</button>
-      </div>
-
-      <div class="cart-summary">
-        <div class="summary-row">
-          <span>Subtotal</span>
-          <span id="cartSubtotal">Rp 0</span>
-        </div>
-        <div class="summary-row discount-row" id="discountRow" hidden>
-          <span>Diskon Promo (<span id="appliedPromoName"></span>)</span>
-          <span id="cartDiscount">- Rp 0</span>
-        </div>
-        <div class="summary-row total-row">
-          <strong>Total Pembayaran</strong>
-          <strong id="cartTotal">Rp 0</strong>
-        </div>
-        <button type="button" class="btn btn-primary btn-lg btn-block" id="checkoutBtn">Konfirmasi Pesanan Hangat</button>
-      </div>
-    </div>
-  </aside>
-  @endif
 
   <!-- Back to Top -->
   <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Kembali ke atas">&uarr;</button>
