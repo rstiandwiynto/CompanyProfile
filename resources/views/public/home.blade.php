@@ -338,55 +338,58 @@
     </div>
   </section>
 
-  <!-- Promo & Bundle Packages -->
-  <section class="section promo-section" id="promo">
+  <!-- Widescreen Photo & Video Showcase Slider -->
+  <section class="section showcase-section" id="sorotan">
     <div class="container">
       <div class="section-header-center">
-        <span class="section-eyebrow">Lebih Hemat Berbagi Hangat</span>
-        <h2 class="section-title">Paket &amp; Promo Pilihan</h2>
-        <p class="section-desc">Cocok untuk teman perjalanan kereta, bekal rapat kantor, hingga oleh-oleh hangat keluarga di rumah.</p>
+        <span class="section-eyebrow">Galeri Layar Lebar</span>
+        <h2 class="section-title">Sorotan Foto &amp; Video Roti'O</h2>
+        <p class="section-desc">Nikmati tayangan visual produk unggulan dan video kampanye resmi PT Sebastian Citra Indonesia.</p>
       </div>
 
-      <div class="promo-grid">
-        <article class="promo-card promo-featured">
-          <div class="promo-badge">Paling Laris</div>
-          <h3>Box Oleh-Oleh Isi 6</h3>
-          <p>6 pcs Roti'O Signature Coffee Bun hangat dalam kemasan eksklusif siap bawa untuk keluarga &amp; rekan kerja.</p>
-          <div class="promo-price-row">
-            <div>
-              <span class="price-strike">Rp 84.000</span>
-              <strong class="price-now">Rp 75.000</strong>
+      @if($showcaseSlides->isNotEmpty())
+        <div class="showcase-slider" id="showcaseSlider" aria-roledescription="carousel" aria-label="Slide Foto dan Video Roti'O">
+          <div class="showcase-viewport">
+            <div class="showcase-track" id="showcaseTrack">
+              @foreach($showcaseSlides as $slide)
+                <div class="showcase-slide" data-slide-index="{{ $loop->index }}">
+                  <div class="showcase-media">
+                    <span class="gallery-type-pill">{{ $slide->isVideo() ? 'Video' : 'Foto' }}</span>
+                    @if($slide->isVideo())
+                      <video controls muted playsinline preload="metadata" class="showcase-video">
+                        <source src="{{ $slide->file_url }}" type="video/mp4" />
+                        Browser Anda tidak mendukung pemutaran video.
+                      </video>
+                    @else
+                      <img src="{{ $slide->file_url }}" alt="{{ $slide->title }}" loading="lazy" class="showcase-photo" />
+                    @endif
+                  </div>
+                  <div class="showcase-caption">
+                    <h3>{{ $slide->title }}</h3>
+                    @if($slide->description)
+                      <p>{{ $slide->description }}</p>
+                    @endif
+                  </div>
+                </div>
+              @endforeach
             </div>
-            <a href="#pesan-acara" class="btn btn-primary">Info Paket</a>
           </div>
-        </article>
 
-        <article class="promo-card">
-          <div class="promo-badge badge-coffee">Komuter Favorit</div>
-          <h3>Paket Ngopi Hangat</h3>
-          <p>1 Roti'O Signature Coffee Bun + 1 Iced Butterscotch Latte / Kopi'O Regal untuk energi penuh di pagi hari.</p>
-          <div class="promo-price-row">
-            <div>
-              <span class="price-strike">Rp 38.000</span>
-              <strong class="price-now">Rp 32.000</strong>
-            </div>
-            <a href="#gerai" class="btn btn-dark">Cari Gerai</a>
-          </div>
-        </article>
+          <button type="button" class="showcase-nav-btn prev" id="showcasePrevBtn" aria-label="Slide sebelumnya">&lsaquo;</button>
+          <button type="button" class="showcase-nav-btn next" id="showcaseNextBtn" aria-label="Slide berikutnya">&rsaquo;</button>
 
-        <article class="promo-card">
-          <div class="promo-badge badge-pastry">Cemilan Sore</div>
-          <h3>Pastry Duo Mix</h3>
-          <p>Pilihan bebas 2 Pastry (Crombo'O / Butter Croissant / Beef Pastry) + 1 Iced Lychee Tea segar.</p>
-          <div class="promo-price-row">
-            <div>
-              <span class="price-strike">Rp 62.000</span>
-              <strong class="price-now">Rp 52.000</strong>
-            </div>
-            <a href="#gerai" class="btn btn-dark">Cari Gerai</a>
+          <div class="showcase-dots" id="showcaseDots" role="tablist" aria-label="Pilih slide">
+            @foreach($showcaseSlides as $slide)
+              <button
+                type="button"
+                class="showcase-dot {{ $loop->first ? 'active' : '' }}"
+                data-slide-to="{{ $loop->index }}"
+                aria-label="Slide {{ $loop->iteration }}: {{ $slide->title }}"
+              ></button>
+            @endforeach
           </div>
-        </article>
-      </div>
+        </div>
+      @endif
     </div>
   </section>
 

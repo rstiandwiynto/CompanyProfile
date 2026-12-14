@@ -24,6 +24,13 @@ class HomeController extends Controller
             ->take(5)
             ->get();
 
+        $showcaseSlides = Gallery::query()
+            ->orderByDesc('is_featured')
+            ->orderByDesc('type')
+            ->orderBy('id')
+            ->take(8)
+            ->get();
+
         $menus = Menu::query()
             ->active()
             ->orderBy('sort_order')
@@ -36,6 +43,7 @@ class HomeController extends Controller
         return view('public.home', [
             'latestNews' => $latestNews,
             'featuredGalleries' => $featuredGalleries,
+            'showcaseSlides' => $showcaseSlides,
             'menuItems' => $menuItems,
             'signatureMenu' => $signatureMenu,
         ]);

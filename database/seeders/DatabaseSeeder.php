@@ -207,6 +207,13 @@ class DatabaseSeeder extends Seeder
 
         $galleryItems = [
             [
+                'title' => "Roti'O Ice Cream Series — TV Landscape",
+                'description' => "Tayangan promosi layar lebar seri Ice Cream Roti'O Indonesia yang lembut dan menyegarkan.",
+                'type' => Gallery::TYPE_VIDEO,
+                'file_path' => 'assets/videos/TV_LANDSCAPE_1RO_ICE_CREAM.mp4',
+                'is_featured' => true,
+            ],
+            [
                 'title' => "Video Anniversary 11 Tahun Roti'O Indonesia",
                 'description' => "Dokumentasi perjalanan hangat Roti'O bersama pelanggan setia di seluruh Indonesia.",
                 'type' => Gallery::TYPE_VIDEO,

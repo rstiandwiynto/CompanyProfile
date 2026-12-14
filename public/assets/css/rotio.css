@@ -1258,96 +1258,147 @@ textarea {
   color: var(--text-muted);
 }
 
-/* Promo Grid */
-.promo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+/* Widescreen Photo & Video Showcase Slider */
+.showcase-slider {
+  position: relative;
+  max-width: 1120px;
+  margin-inline: auto;
 }
 
-.promo-card {
-  background: #ffffff;
-  border: 1.5px solid var(--border-warm);
-  border-radius: var(--radius-lg);
-  padding: 1.85rem;
+.showcase-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--coffee-900);
+  background: var(--coffee-950);
+  box-shadow: var(--shadow-lg);
+}
+
+.showcase-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.showcase-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-shadow: var(--shadow-sm);
 }
 
-.promo-featured {
-  background: linear-gradient(160deg, var(--coffee-900) 0%, var(--coffee-950) 100%);
-  color: var(--cream-50);
-  border-color: var(--coffee-950);
+.showcase-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 540px;
+  background: radial-gradient(circle at center, #3a1f14 0%, #1a0b05 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.promo-featured p {
-  color: var(--cream-200);
+.showcase-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000000;
 }
 
-.promo-featured .price-now {
-  color: var(--gold-400);
+.showcase-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1.5rem;
 }
 
-.promo-featured .price-strike {
-  color: #b79c8b;
-}
-
-.promo-badge {
-  display: inline-block;
-  align-self: flex-start;
-  background: var(--gold-500);
-  color: var(--coffee-950);
-  font-size: 0.74rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.28rem 0.75rem;
-  border-radius: 999px;
-  margin-bottom: 1rem;
-}
-
-.badge-coffee {
-  background: var(--cream-200);
-  color: var(--coffee-900);
-}
-
-.badge-pastry {
-  background: var(--gold-100);
-  color: var(--caramel-500);
-}
-
-.promo-card h3 {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  margin: 0 0 0.65rem;
-}
-
-.promo-card p {
-  margin: 0 0 1.65rem;
-  font-size: 0.94rem;
-  color: var(--text-muted);
-}
-
-.promo-price-row {
+.showcase-caption {
+  background: var(--coffee-950);
+  color: var(--cream-100);
+  padding: 1.15rem 1.75rem;
+  border-top: 1px solid rgba(255, 184, 0, 0.28);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
 }
 
-.price-strike {
-  display: block;
-  font-size: 0.82rem;
-  text-decoration: line-through;
-  color: var(--text-muted);
+.showcase-caption h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--gold-400);
 }
 
-.price-now {
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--coffee-900);
+.showcase-caption p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #dbc6b6;
+}
+
+.showcase-nav-btn {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--coffee-900);
+  background: rgba(255, 184, 0, 0.94);
+  color: var(--coffee-950);
+  font-size: 1.65rem;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  z-index: 5;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.showcase-nav-btn:hover {
+  background: var(--gold-400);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.showcase-nav-btn.prev { left: 1rem; }
+.showcase-nav-btn.next { right: 1rem; }
+
+.showcase-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+
+.showcase-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--coffee-900);
+  background: var(--cream-200);
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.showcase-dot.active {
+  width: 30px;
+  background: var(--gold-500);
+}
+
+@media (max-width: 760px) {
+  .showcase-nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.35rem;
+  }
+  .showcase-nav-btn.prev { left: 0.5rem; }
+  .showcase-nav-btn.next { right: 0.5rem; }
 }
 
 /* Outlets Section */

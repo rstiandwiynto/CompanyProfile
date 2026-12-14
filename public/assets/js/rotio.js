@@ -732,6 +732,66 @@
     productModal.setAttribute('aria-hidden', 'true');
   }
 
+  function initShowcaseSlider() {
+    const slider = document.getElementById('showcaseSlider');
+    const track = document.getElementById('showcaseTrack');
+    const prevBtn = document.getElementById('showcasePrevBtn');
+    const nextBtn = document.getElementById('showcaseNextBtn');
+    const dots = document.querySelectorAll('#showcaseDots .showcase-dot');
+    if (!slider || !track) return;
+
+    const slides = track.querySelectorAll('.showcase-slide');
+    const total = slides.length;
+    if (total === 0) return;
+
+    let currentIndex = 0;
+    let autoTimer = null;
+
+    function pauseAllVideos() {
+      track.querySelectorAll('video').forEach((v) => {
+        if (!v.paused) v.pause();
+      });
+    }
+
+    function goToSlide(index) {
+      pauseAllVideos();
+      currentIndex = ((index % total) + total) % total;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentIndex));
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (total <= 1) return;
+      autoTimer = setInterval(() => {
+        const activeVideo = slides[currentIndex]?.querySelector('video');
+        if (activeVideo && !activeVideo.paused) return;
+        goToSlide(currentIndex + 1);
+      }, 6000);
+    }
+
+    function stopAutoPlay() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goToSlide(Number(dot.dataset.slideTo));
+      });
+    });
+
+    slider.addEventListener('mouseenter', stopAutoPlay);
+    slider.addEventListener('mouseleave', startAutoPlay);
+
+    startAutoPlay();
+  }
+
   function initScrollReveal() {
     const selectors = [
       '.hero-content',
@@ -742,7 +802,7 @@
       '.pillar-card',
       '.news-card',
       '.gallery-card',
-      '.promo-card',
+      '.showcase-slider',
       '.profile-card',
       '.inquiry-box'
     ];
@@ -952,6 +1012,7 @@
   });
 
   renderMenu();
+  initShowcaseSlider();
   initOutletMap();
   renderOutlets();
   initScrollReveal();
