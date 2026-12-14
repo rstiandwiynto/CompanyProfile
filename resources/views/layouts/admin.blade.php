@@ -96,6 +96,17 @@
           <div class="alert alert-error">{{ session('error') }}</div>
         @endif
 
+        @if($errors->any())
+          <div class="alert alert-error">
+            <strong>Periksa kembali isian formulir:</strong>
+            <ul style="margin: 0.4rem 0 0 1.2rem; padding: 0;">
+              @foreach($errors->all() as $err)
+                <li>{{ $err }}</li>
+              @endforeach
+            </ul>
+          </div>
+        @endif
+
         @yield('content')
       </div>
     </div>
