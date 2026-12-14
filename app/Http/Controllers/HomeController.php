@@ -25,10 +25,10 @@ class HomeController extends Controller
             ->get();
 
         $showcaseSlides = Gallery::query()
+            ->where('type', Gallery::TYPE_VIDEO)
+            ->where('file_path', 'not like', '%VIDEO_ANNIVERSARY_ROTIO_11_TAHUN%')
             ->orderByDesc('is_featured')
-            ->orderByDesc('type')
             ->orderBy('id')
-            ->take(15)
             ->get();
 
         $menus = Menu::query()

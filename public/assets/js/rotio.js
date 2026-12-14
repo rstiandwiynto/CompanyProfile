@@ -745,37 +745,39 @@
     if (total === 0) return;
 
     let currentIndex = 0;
-    let autoTimer = null;
 
-    function pauseAllVideos() {
-      track.querySelectorAll('video').forEach((v) => {
-        if (!v.paused) v.pause();
+    function playActiveVideo() {
+      slides.forEach((slide, idx) => {
+        const video = slide.querySelector('video');
+        if (!video) return;
+        if (idx === currentIndex) {
+          video.muted = true;
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+          video.currentTime = 0;
+        }
       });
     }
 
     function goToSlide(index) {
-      pauseAllVideos();
       currentIndex = ((index % total) + total) % total;
       track.style.transform = `translateX(-${currentIndex * 100}%)`;
       dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentIndex));
+      playActiveVideo();
     }
 
-    function startAutoPlay() {
-      stopAutoPlay();
-      if (total <= 1) return;
-      autoTimer = setInterval(() => {
-        const activeVideo = slides[currentIndex]?.querySelector('video');
-        if (activeVideo && !activeVideo.paused) return;
-        goToSlide(currentIndex + 1);
-      }, 6000);
-    }
-
-    function stopAutoPlay() {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
+    slides.forEach((slide, idx) => {
+      const video = slide.querySelector('video');
+      if (video && total > 1) {
+        video.addEventListener('ended', () => {
+          if (idx === currentIndex) {
+            goToSlide(currentIndex + 1);
+          }
+        });
       }
-    }
+    });
 
     if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
     if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
@@ -786,10 +788,7 @@
       });
     });
 
-    slider.addEventListener('mouseenter', stopAutoPlay);
-    slider.addEventListener('mouseleave', startAutoPlay);
-
-    startAutoPlay();
+    playActiveVideo();
   }
 
   function initScrollReveal() {

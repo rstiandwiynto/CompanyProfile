@@ -338,31 +338,34 @@
     </div>
   </section>
 
-  <!-- Widescreen Photo & Video Showcase Slider -->
+  <!-- Widescreen Video Showcase Slider -->
   <section class="section showcase-section" id="sorotan">
     <div class="container">
       <div class="section-header-center">
-        <span class="section-eyebrow">Galeri Layar Lebar</span>
-        <h2 class="section-title">Sorotan Foto &amp; Video Roti'O</h2>
-        <p class="section-desc">Nikmati tayangan visual produk unggulan dan video kampanye resmi PT Sebastian Citra Indonesia.</p>
+        <span class="section-eyebrow">Galeri Video Layar Lebar</span>
+        <h2 class="section-title">Sorotan Video Roti'O</h2>
+        <p class="section-desc">Nikmati tayangan video promosi layar lebar seri produk dan momen hangat PT Sebastian Citra Indonesia.</p>
       </div>
 
       @if($showcaseSlides->isNotEmpty())
-        <div class="showcase-slider" id="showcaseSlider" aria-roledescription="carousel" aria-label="Slide Foto dan Video Roti'O">
+        <div class="showcase-slider" id="showcaseSlider" aria-roledescription="carousel" aria-label="Slide Video Roti'O">
           <div class="showcase-viewport">
             <div class="showcase-track" id="showcaseTrack">
               @foreach($showcaseSlides as $slide)
                 <div class="showcase-slide" data-slide-index="{{ $loop->index }}">
                   <div class="showcase-media">
-                    <span class="gallery-type-pill">{{ $slide->isVideo() ? 'Video' : 'Foto' }}</span>
-                    @if($slide->isVideo())
-                      <video controls muted playsinline preload="metadata" class="showcase-video">
-                        <source src="{{ $slide->file_url }}" type="video/mp4" />
-                        Browser Anda tidak mendukung pemutaran video.
-                      </video>
-                    @else
-                      <img src="{{ $slide->file_url }}" alt="{{ $slide->title }}" loading="lazy" class="showcase-photo" />
-                    @endif
+                    <span class="gallery-type-pill">Video</span>
+                    <video
+                      controls
+                      muted
+                      playsinline
+                      {{ $loop->first ? 'autoplay' : '' }}
+                      preload="{{ $loop->first ? 'auto' : 'metadata' }}"
+                      class="showcase-video"
+                    >
+                      <source src="{{ $slide->file_url }}" type="video/mp4" />
+                      Browser Anda tidak mendukung pemutaran video.
+                    </video>
                   </div>
                   <div class="showcase-caption">
                     <h3>{{ $slide->title }}</h3>
