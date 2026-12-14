@@ -49,7 +49,7 @@ class DatabaseSeeder extends Seeder
                 'email' => 'karirrotio@gmail.com',
                 'phone' => '0813-1899-9227',
                 'operational_hours' => '07.00 – 22.00 WIB',
-                'instagram_url' => 'https://www.instagram.com/rotio.indonesia',
+                'instagram_url' => 'https://www.instagram.com/rotio.indonesia?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==',
                 'tiktok_url' => 'https://www.tiktok.com/@rotio.indonesia',
                 'facebook_url' => 'https://www.facebook.com/rotio.indonesia',
                 'youtube_url' => 'https://www.youtube.com/@rotioindonesia',
