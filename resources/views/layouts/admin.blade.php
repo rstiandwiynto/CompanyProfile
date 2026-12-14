@@ -36,6 +36,9 @@
         <a href="{{ route('admin.categories.index') }}" class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
           <span>Kategori Berita</span>
         </a>
+        <a href="{{ route('admin.menus.index') }}" class="{{ request()->routeIs('admin.menus.*') ? 'active' : '' }}">
+          <span>Menu &amp; Produk</span>
+        </a>
         <a href="{{ route('admin.profile.edit') }}" class="{{ request()->routeIs('admin.profile.*') ? 'active' : '' }}">
           <span>Profil Perusahaan</span>
         </a>

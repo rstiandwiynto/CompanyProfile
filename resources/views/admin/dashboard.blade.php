@@ -20,6 +20,11 @@
       <small>Pengelompokan topik aktif</small>
     </div>
     <div class="stat-card">
+      <span>Menu &amp; Produk</span>
+      <strong>{{ $stats['active_menus'] }}</strong>
+      <small>{{ $stats['total_menus'] }} total item katalog</small>
+    </div>
+    <div class="stat-card">
       <span>Galeri Foto &amp; Video</span>
       <strong>{{ $stats['photos'] + $stats['videos'] }}</strong>
       <small>{{ $stats['photos'] }} Foto • {{ $stats['videos'] }} Video</small>

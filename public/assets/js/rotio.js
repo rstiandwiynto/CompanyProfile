@@ -3,7 +3,7 @@
 
   document.documentElement.classList.add('js-ready');
 
-  const MENU_ITEMS = [
+  const DEFAULT_MENU_ITEMS = [
     {
       id: 'coffee-bun',
       name: "Roti'O Signature Coffee Bun",
@@ -200,6 +200,11 @@
       pairing: "Roti'O Signature Coffee Bun"
     }
   ];
+
+  const MENU_ITEMS =
+    Array.isArray(window.ROTIO_MENU_ITEMS) && window.ROTIO_MENU_ITEMS.length > 0
+      ? window.ROTIO_MENU_ITEMS
+      : DEFAULT_MENU_ITEMS;
 
   const OUTLETS = [
     {

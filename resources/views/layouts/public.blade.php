@@ -169,6 +169,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  @stack('before_scripts')
   <script src="{{ asset('assets/js/rotio.js') }}"></script>
   @stack('scripts')
 </body>

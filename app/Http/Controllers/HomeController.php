@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Gallery;
+use App\Models\Menu;
 use App\Models\News;
 use Illuminate\View\View;
 
@@ -23,9 +24,20 @@ class HomeController extends Controller
             ->take(5)
             ->get();
 
+        $menus = Menu::query()
+            ->active()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        $menuItems = $menus->map->toShowcaseArray()->values();
+        $signatureMenu = $menus->firstWhere('category', Menu::CATEGORY_SIGNATURE) ?? $menus->first();
+
         return view('public.home', [
             'latestNews' => $latestNews,
             'featuredGalleries' => $featuredGalleries,
+            'menuItems' => $menuItems,
+            'signatureMenu' => $signatureMenu,
         ]);
     }
 }

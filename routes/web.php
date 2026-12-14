@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CompanyProfileController as AdminCompanyProfileCo
 use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\GalleryController as AdminGalleryController;
+use App\Http\Controllers\Admin\MenuController as AdminMenuController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\WebsiteSettingController as AdminWebsiteSettingController;
@@ -57,6 +58,7 @@ Route::prefix('admin')
 
         Route::resource('categories', AdminCategoryController::class)->except(['show']);
         Route::resource('news', AdminNewsController::class)->except(['show']);
+        Route::resource('menus', AdminMenuController::class)->except(['show']);
         Route::resource('gallery', AdminGalleryController::class)->except(['show']);
 
         Route::get('/profile', [AdminCompanyProfileController::class, 'edit'])->name('profile.edit');

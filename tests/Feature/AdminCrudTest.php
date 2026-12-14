@@ -4,6 +4,7 @@ use App\Models\Category;
 use App\Models\CompanyProfile;
 use App\Models\ContactMessage;
 use App\Models\Gallery;
+use App\Models\Menu;
 use App\Models\News;
 use App\Models\User;
 use App\Models\WebsiteSetting;
@@ -138,4 +139,41 @@ test('admin can update company profile, website settings, and manage visitor mes
         ->assertRedirect(route('admin.messages.index'));
 
     expect(ContactMessage::find($msg->id))->toBeNull();
+});
+
+test('admin and editor can manage product menu items with image upload', function () {
+    Storage::fake('public');
+    $this->seed(DatabaseSeeder::class);
+    $editor = User::where('role', User::ROLE_EDITOR)->firstOrFail();
+
+    $image = UploadedFile::fake()->image('cheese-bun.png', 600, 600);
+
+    $this->actingAs($editor)
+        ->post(route('admin.menus.store'), [
+            'name' => 'Cheese Coffee Bun Spesial',
+            'category' => Menu::CATEGORY_SIGNATURE,
+            'price' => 17000,
+            'badge' => 'Baru',
+            'is_hot' => '1',
+            'image' => $image,
+            'description' => 'Roti kopi dengan isian keju meleleh.',
+            'is_active' => '1',
+            'sort_order' => 20,
+        ])
+        ->assertRedirect(route('admin.menus.index'));
+
+    $menu = Menu::where('name', 'Cheese Coffee Bun Spesial')->firstOrFail();
+    Storage::disk('public')->assertExists($menu->image);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Cheese Coffee Bun Spesial');
+
+    $imagePath = $menu->image;
+    $this->actingAs($editor)
+        ->delete(route('admin.menus.destroy', $menu))
+        ->assertRedirect(route('admin.menus.index'));
+
+    expect(Menu::find($menu->id))->toBeNull();
+    Storage::disk('public')->assertMissing($imagePath);
 });

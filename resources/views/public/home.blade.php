@@ -114,10 +114,10 @@
           <div class="floating-signature-card">
             <div>
               <span class="tag-mini">Menu Ikonik #1</span>
-              <strong>Roti'O Signature Coffee Bun</strong>
-              <span class="price-inline">Rp 14.000</span>
+              <strong>{{ $signatureMenu->name ?? "Roti'O Signature Coffee Bun" }}</strong>
+              <span class="price-inline">Rp {{ number_format($signatureMenu->price ?? 14000, 0, ',', '.') }}</span>
             </div>
-            <button type="button" class="btn btn-dark btn-sm" data-detail-id="coffee-bun">
+            <button type="button" class="btn btn-dark btn-sm" data-detail-id="{{ $signatureMenu ? 'menu-' . $signatureMenu->id : 'coffee-bun' }}">
               Detail Produk
             </button>
           </div>
@@ -482,3 +482,9 @@
     </div>
   </section>
 @endsection
+
+@push('before_scripts')
+  <script>
+    window.ROTIO_MENU_ITEMS = @json($menuItems);
+  </script>
+@endpush
