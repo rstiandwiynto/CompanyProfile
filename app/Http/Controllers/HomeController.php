@@ -28,7 +28,7 @@ class HomeController extends Controller
             ->orderByDesc('is_featured')
             ->orderByDesc('type')
             ->orderBy('id')
-            ->take(8)
+            ->take(15)
             ->get();
 
         $menus = Menu::query()
