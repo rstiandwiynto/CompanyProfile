@@ -837,8 +837,9 @@ textarea {
 
 .menu-card-media svg,
 .menu-card-media img {
-  max-width: 160px;
-  max-height: 160px;
+  width: 100%;
+  max-width: 190px;
+  max-height: 175px;
   object-fit: contain;
   transition: transform 0.25s ease;
 }

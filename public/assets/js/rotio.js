@@ -35,6 +35,21 @@
       pairing: 'Butterscotch Latte'
     },
     {
+      id: 'chocolate-pastry',
+      name: 'Chocolate Pastry',
+      category: 'pastry',
+      categoryLabel: 'Pastry & Croissant',
+      price: 19000,
+      badge: 'Favorit Cokelat',
+      badgeHot: false,
+      art: 'pastry',
+      image: '/assets/images/CHOCOLATE PASTRY.png',
+      desc: 'Pastry berlapis renyah panggang keemasan dengan isian cokelat manis lembut di dalamnya.',
+      aroma: 'Mentega panggang & cokelat manis',
+      texture: 'Renyah berlapis & lembut di tengah',
+      pairing: 'Iced Butterscotch Latte'
+    },
+    {
       id: 'butter-croissant',
       name: 'Golden Butter Croissant',
       category: 'pastry',
@@ -73,7 +88,7 @@
       badge: 'Kreasi Lokal',
       badgeHot: true,
       art: 'croissant',
-      image: null,
+      image: '/assets/images/MARTABAK CROISSANT.png',
       desc: 'Perpaduan unik croissant renyah dengan isian cokelat, keju parut, dan kacang karamel khas martabak Indonesia.',
       aroma: 'Keju gurih & cokelat manis',
       texture: 'Renyah manis-gurih seimbang',
@@ -111,14 +126,14 @@
     },
     {
       id: 'lychee-tea',
-      name: 'Iced Lychee Tea',
+      name: 'Ice Lychee Tea',
       category: 'beverage',
       categoryLabel: "Kopi'O & Minuman",
       price: 20000,
       badge: 'Segar',
       badgeHot: false,
       art: 'tea',
-      image: null,
+      image: '/assets/images/ICE LYCHEE TEA.png',
       desc: 'Seduhan teh melati dingin dengan kesegaran buah leci manis untuk melepas dahaga di perjalanan.',
       aroma: 'Teh floral & leci tropis',
       texture: 'Ringan & menyegarkan',
@@ -140,6 +155,21 @@
       pairing: "Roti'O Signature Coffee Bun"
     },
     {
+      id: 'ice-cream-mix',
+      name: "Roti'O Ice Cream Mix Vanilla Chocolate",
+      category: 'dessert',
+      categoryLabel: 'Ice Cream & Dessert',
+      price: 15000,
+      badge: 'Favorit',
+      badgeHot: true,
+      art: 'icecream',
+      image: '/assets/images/ROTIO ICE CREAM MIX VANILLA CHOCOLATE.png',
+      desc: 'Perpaduan es krim lembut dua rasa favorit, vanila creamy dan cokelat klasik yang menyegarkan.',
+      aroma: 'Vanila & cokelat susu',
+      texture: 'Lembut lumer di mulut',
+      pairing: "Crombo'O Choco Hazelnut"
+    },
+    {
       id: 'sundae-boba',
       name: 'Rainbow Boba Sundae',
       category: 'dessert',
@@ -148,11 +178,26 @@
       badge: 'Manis Dingin',
       badgeHot: true,
       art: 'icecream',
-      image: null,
+      image: '/assets/images/RAINBOW BOBA SUNDAE.png',
       desc: 'Soft ice cream vanilla-cokelat lembut dengan taburan boba kenyal warna-warni yang menyegarkan.',
       aroma: 'Vanila susu & cokelat',
       texture: 'Lembut dingin & kenyal',
       pairing: 'Golden Butter Croissant'
+    },
+    {
+      id: 'ice-cream-cone',
+      name: 'Ice Cream Cone',
+      category: 'dessert',
+      categoryLabel: 'Ice Cream & Dessert',
+      price: 10000,
+      badge: 'Renyah',
+      badgeHot: false,
+      art: 'icecream',
+      image: '/assets/images/ICE CREAM CONE.png',
+      desc: 'Es krim lembut vanila-cokelat dalam balutan cone renyah yang praktis dinikmati kapan saja.',
+      aroma: 'Vanila manis & wafer panggang',
+      texture: 'Creamy dingin & cone renyah',
+      pairing: "Roti'O Signature Coffee Bun"
     }
   ];
 

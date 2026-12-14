@@ -241,6 +241,48 @@ class DatabaseSeeder extends Seeder
                 'file_path' => 'assets/images/logo.png',
                 'is_featured' => false,
             ],
+            [
+                'title' => 'Martabak Croissant',
+                'description' => 'Croissant renyah dengan perpaduan isian cokelat dan keju gurih manis.',
+                'type' => Gallery::TYPE_PHOTO,
+                'file_path' => 'assets/images/MARTABAK CROISSANT.png',
+                'is_featured' => false,
+            ],
+            [
+                'title' => 'Chocolate Pastry',
+                'description' => 'Pastry berlapis renyah dengan isian cokelat manis lembut.',
+                'type' => Gallery::TYPE_PHOTO,
+                'file_path' => 'assets/images/CHOCOLATE PASTRY.png',
+                'is_featured' => false,
+            ],
+            [
+                'title' => 'Ice Lychee Tea',
+                'description' => 'Teh dingin segar berpadu manis alami buah leci.',
+                'type' => Gallery::TYPE_PHOTO,
+                'file_path' => 'assets/images/ICE LYCHEE TEA.png',
+                'is_featured' => false,
+            ],
+            [
+                'title' => "Roti'O Ice Cream Mix Vanilla Chocolate",
+                'description' => 'Es krim dua rasa favorit, perpaduan vanila creamy dan cokelat klasik.',
+                'type' => Gallery::TYPE_PHOTO,
+                'file_path' => 'assets/images/ROTIO ICE CREAM MIX VANILLA CHOCOLATE.png',
+                'is_featured' => false,
+            ],
+            [
+                'title' => 'Rainbow Boba Sundae',
+                'description' => 'Es krim lembut dengan topping boba kenyal warna-warni.',
+                'type' => Gallery::TYPE_PHOTO,
+                'file_path' => 'assets/images/RAINBOW BOBA SUNDAE.png',
+                'is_featured' => false,
+            ],
+            [
+                'title' => 'Ice Cream Cone',
+                'description' => 'Es krim vanila-cokelat lembut dalam balutan cone renyah.',
+                'type' => Gallery::TYPE_PHOTO,
+                'file_path' => 'assets/images/ICE CREAM CONE.png',
+                'is_featured' => false,
+            ],
         ];
 
         foreach ($galleryItems as $gallery) {
