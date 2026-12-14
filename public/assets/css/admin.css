@@ -426,6 +426,20 @@ table.admin-table th {
   margin-top: 1.25rem;
 }
 
+.rotio-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pagination-info {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
 .pagination {
   display: flex;
   list-style: none;

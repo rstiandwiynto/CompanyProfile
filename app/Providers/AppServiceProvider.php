@@ -28,7 +28,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Paginator::useBootstrapFive();
+        Paginator::defaultView('partials.pagination');
 
         RateLimiter::for('login', function (Request $request): Limit {
             return Limit::perMinute(5)->by(
