@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  document.documentElement.classList.add('js-ready');
+
   const MENU_ITEMS = [
     {
       id: 'coffee-bun',
@@ -267,6 +269,8 @@
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileNav = document.getElementById('mobileNav');
   const siteHeader = document.getElementById('siteHeader');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  const heroVisualBox = document.getElementById('heroVisualBox');
   const toastEl = document.getElementById('toast');
 
   let toastTimer = null;
@@ -278,11 +282,18 @@
   function showToast(message) {
     if (!toastEl) return;
     toastEl.textContent = message;
-    toastEl.hidden = false;
+    toastEl.classList.add('is-visible');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      toastEl.hidden = true;
+      toastEl.classList.remove('is-visible');
     }, 3000);
+  }
+
+  function pulseCartBadge() {
+    if (!cartCount) return;
+    cartCount.classList.remove('bump');
+    void cartCount.offsetWidth;
+    cartCount.classList.add('bump');
   }
 
   function getIllustrationSVG(type) {
@@ -375,8 +386,8 @@
     if (menuEmptyState) menuEmptyState.hidden = true;
     menuGrid.innerHTML = filtered
       .map(
-        (item) => `
-      <article class="menu-card">
+        (item, index) => `
+      <article class="menu-card animate-in" style="animation-delay: ${Math.min(index * 45, 280)}ms;">
         <div class="menu-card-media">
           <span class="menu-badge ${item.badgeHot ? 'badge-hot' : ''}">${item.badge}</span>
           ${renderMedia(item)}
@@ -421,8 +432,8 @@
 
     outletGrid.innerHTML = filtered
       .map(
-        (o) => `
-      <article class="outlet-card">
+        (o, index) => `
+      <article class="outlet-card animate-in" style="animation-delay: ${Math.min(index * 40, 240)}ms;">
         <div class="outlet-top">
           <span class="outlet-type">${o.type}</span>
           <span class="outlet-status">● Buka • Oven Aktif</span>
@@ -449,6 +460,7 @@
       state.cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
     }
     renderCart();
+    pulseCartBadge();
     showToast(`${item.name} ditambahkan ke keranjang!`);
   }
 
@@ -460,6 +472,7 @@
       state.cart = state.cart.filter((c) => c.id !== itemId);
     }
     renderCart();
+    pulseCartBadge();
   }
 
   function renderCart() {
@@ -529,7 +542,7 @@
         <button type="button" class="btn btn-primary" data-add-id="${item.id}" id="modalAddBtn">+ Tambah ke Pesanan</button>
       </div>
     `;
-    productModal.hidden = false;
+    productModal.classList.add('is-open');
     productModal.setAttribute('aria-hidden', 'false');
   }
 
@@ -542,26 +555,119 @@
         <p style="color:var(--text-muted);margin:0;">${desc || ''}</p>
       </div>
     `;
-    productModal.hidden = false;
+    productModal.classList.add('is-open');
     productModal.setAttribute('aria-hidden', 'false');
   }
 
   function closeModal() {
     if (!productModal) return;
-    productModal.hidden = true;
+    productModal.classList.remove('is-open');
     productModal.setAttribute('aria-hidden', 'true');
   }
 
   function openCart() {
     if (!cartBackdrop) return;
-    cartBackdrop.hidden = false;
+    cartBackdrop.classList.add('is-open');
     cartBackdrop.setAttribute('aria-hidden', 'false');
   }
 
   function closeCart() {
     if (!cartBackdrop) return;
-    cartBackdrop.hidden = true;
+    cartBackdrop.classList.remove('is-open');
     cartBackdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  function initScrollReveal() {
+    const selectors = [
+      '.hero-content',
+      '.hero-visual',
+      '.section-header-row',
+      '.section-header-center',
+      '.yellow-bag-showcase',
+      '.pillar-card',
+      '.news-card',
+      '.gallery-card',
+      '.promo-card',
+      '.profile-card',
+      '.inquiry-box'
+    ];
+
+    const targets = document.querySelectorAll(selectors.join(','));
+    if (!targets.length) return;
+
+    targets.forEach((el, idx) => {
+      el.setAttribute('data-reveal', '');
+      const delay = (idx % 4) * 70;
+      el.style.setProperty('--reveal-delay', `${delay}ms`);
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  function initCountUpStats() {
+    const stats = document.querySelectorAll('.hero-stats .stat-item strong');
+    if (!stats.length) return;
+
+    stats.forEach((el) => {
+      const raw = el.textContent.trim();
+      const match = raw.match(/^([\d.,]+)(.*)$/);
+      if (!match) return;
+
+      const numericStr = match[1];
+      const suffix = match[2] || '';
+      const hasDotThousand = numericStr.includes('.');
+      const target = parseInt(numericStr.replace(/\D/g, ''), 10);
+      if (!Number.isFinite(target) || target <= 0) return;
+
+      const duration = 900;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.max(1, Math.round(target * eased));
+        el.textContent = (hasDotThousand ? current.toLocaleString('id-ID') : String(current)) + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = raw;
+        }
+      }
+
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function initHeroParallax() {
+    if (!heroVisualBox || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    heroVisualBox.addEventListener('mousemove', (e) => {
+      const rect = heroVisualBox.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      heroVisualBox.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+    });
+
+    heroVisualBox.addEventListener('mouseleave', () => {
+      heroVisualBox.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    });
   }
 
   categoryTabs.forEach((btn) => {
@@ -725,13 +831,25 @@
     });
   }
 
-  if (siteHeader) {
-    window.addEventListener('scroll', () => {
-      siteHeader.classList.toggle('scrolled', window.scrollY > 12);
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  window.addEventListener('scroll', () => {
+    if (siteHeader) {
+      siteHeader.classList.toggle('scrolled', window.scrollY > 12);
+    }
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 360);
+    }
+  });
 
   renderMenu();
   renderOutlets();
   renderCart();
+  initScrollReveal();
+  initCountUpStats();
+  initHeroParallax();
 })();

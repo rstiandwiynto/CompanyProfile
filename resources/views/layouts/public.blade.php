@@ -165,7 +165,7 @@
   </footer>
 
   <!-- Product / Gallery Detail Modal -->
-  <div class="modal-backdrop" id="productModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup pratinjau">&times;</button>
       <div class="modal-body" id="modalBody"></div>
@@ -174,7 +174,7 @@
 
   <!-- Slide-Over Order Bag Drawer (Homepage) -->
   @if(request()->routeIs('home'))
-  <aside class="cart-drawer-backdrop" id="cartBackdrop" hidden aria-hidden="true">
+  <aside class="cart-drawer-backdrop" id="cartBackdrop" aria-hidden="true">
     <div class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
       <div class="cart-header">
         <div>
@@ -221,8 +221,11 @@
   </aside>
   @endif
 
+  <!-- Back to Top -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Kembali ke atas">&uarr;</button>
+
   <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="{{ asset('assets/js/rotio.js') }}"></script>
   @stack('scripts')

@@ -47,6 +47,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+section[id] {
+  scroll-margin-top: 90px;
 }
 
 body {
@@ -1691,23 +1696,29 @@ textarea {
   color: #9e8779;
 }
 
-/* Modal & Cart Drawer */
+/* Modal & Cart Drawer with Smooth Transitions */
 .modal-backdrop,
 .cart-drawer-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(35, 16, 8, 0.62);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(5px);
   z-index: 80;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
 }
 
-.modal-backdrop[hidden],
-.cart-drawer-backdrop[hidden] {
-  display: none;
+.modal-backdrop.is-open,
+.cart-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .modal-card {
@@ -1719,6 +1730,14 @@ textarea {
   padding: 2rem;
   border: 2px solid var(--gold-500);
   box-shadow: var(--shadow-lg);
+  transform: translateY(16px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.modal-backdrop.is-open .modal-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
 }
 
 .modal-close {
@@ -1780,6 +1799,12 @@ textarea {
   flex-direction: column;
   padding: 1.5rem;
   box-shadow: -12px 0 36px rgba(0, 0, 0, 0.2);
+  transform: translateX(100%);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cart-drawer-backdrop.is-open .cart-drawer {
+  transform: translateX(0);
 }
 
 .cart-header {
@@ -1917,7 +1942,7 @@ textarea {
   position: fixed;
   bottom: 1.5rem;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, 18px);
   background: var(--coffee-950);
   color: var(--gold-400);
   padding: 0.8rem 1.35rem;
@@ -1927,10 +1952,106 @@ textarea {
   box-shadow: var(--shadow-lg);
   z-index: 100;
   border: 1.5px solid var(--gold-500);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
 }
 
-.toast[hidden] {
-  display: none;
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Smooth Scroll Reveal & Interactive Animations */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.menu-card.animate-in,
+.outlet-card.animate-in {
+  animation: cardFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes badgeBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.cart-badge.bump {
+  animation: badgeBump 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-bun-illustration {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--coffee-900);
+  background: var(--gold-500);
+  color: var(--coffee-950);
+  font-weight: 900;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  z-index: 60;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: var(--gold-400);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track,
+  .steam,
+  .pulse-dot {
+    animation: none;
+  }
 }
 
 /* Responsive */
