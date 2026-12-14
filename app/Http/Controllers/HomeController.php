@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Gallery;
+use App\Models\News;
+use Illuminate\View\View;
+
+class HomeController extends Controller
+{
+    public function __invoke(): View
+    {
+        $latestNews = News::query()
+            ->published()
+            ->with(['category', 'author'])
+            ->latest('published_at')
+            ->take(3)
+            ->get();
+
+        $featuredGalleries = Gallery::query()
+            ->orderByDesc('is_featured')
+            ->latest()
+            ->take(5)
+            ->get();
+
+        return view('public.home', [
+            'latestNews' => $latestNews,
+            'featuredGalleries' => $featuredGalleries,
+        ]);
+    }
+}
