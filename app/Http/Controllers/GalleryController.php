@@ -18,6 +18,7 @@ class GalleryController extends Controller
             })
             ->orderByDesc('is_featured')
             ->latest()
+            ->orderBy('id')
             ->paginate(9)
             ->withQueryString();
 

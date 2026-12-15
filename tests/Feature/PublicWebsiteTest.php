@@ -20,8 +20,14 @@ test('public homepage, profile, gallery, and contact pages render with company d
 
     $this->get(route('gallery.index'))
         ->assertOk()
-        ->assertSee("Crombo'O Choco Hazelnut")
+        ->assertSee("Roti'O Ice Cream Series")
         ->assertSee("Video Anniversary 11 Tahun Roti'O Indonesia");
+
+    $this->get(route('gallery.index', ['tipe' => 'photo']))
+        ->assertOk()
+        ->assertSee("Crombo'O Choco Hazelnut")
+        ->assertSee("Roti'O Signature Coffee Bun")
+        ->assertDontSee("Video Anniversary 11 Tahun Roti'O Indonesia");
 
     $this->get(route('gallery.index', ['tipe' => 'video']))
         ->assertOk()
