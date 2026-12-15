@@ -18,12 +18,6 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
-        $featuredGalleries = Gallery::query()
-            ->orderByDesc('is_featured')
-            ->latest()
-            ->take(5)
-            ->get();
-
         $showcaseSlides = Gallery::query()
             ->where('type', Gallery::TYPE_VIDEO)
             ->where('file_path', 'not like', '%VIDEO_ANNIVERSARY_ROTIO_11_TAHUN%')
@@ -42,7 +36,6 @@ class HomeController extends Controller
 
         return view('public.home', [
             'latestNews' => $latestNews,
-            'featuredGalleries' => $featuredGalleries,
             'showcaseSlides' => $showcaseSlides,
             'menuItems' => $menuItems,
             'signatureMenu' => $signatureMenu,

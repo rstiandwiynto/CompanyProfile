@@ -167,7 +167,7 @@
               <path d="M118 88C118 52 202 52 202 88" stroke="#3A1F14" stroke-width="7" stroke-linecap="round"/>
               <rect x="82" y="128" width="156" height="96" rx="14" fill="#FFFDF7" stroke="#3A1F14" stroke-width="3"/>
               <text x="160" y="176" text-anchor="middle" fill="#3A1F14" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="36">Roti'O</text>
-              <text x="160" y="202" text-anchor="middle" fill="#8C4A1F" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="2">FRESH FROM THE OVEN</text>
+              <text x="160" y="202" text-anchor="middle" fill="#8C4A1F" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9" letter-spacing="1.2">FRESH FROM THE OVEN</text>
               <circle cx="96" cy="252" r="8" fill="#3A1F14" opacity="0.15"/>
               <circle cx="224" cy="252" r="8" fill="#3A1F14" opacity="0.15"/>
             </svg>
@@ -262,51 +262,6 @@
     </div>
   </section>
 
-  <!-- Featured Gallery Section -->
-  <section class="section outlets-section" id="galeri">
-    <div class="container">
-      <div class="section-header-row">
-        <div>
-          <span class="section-eyebrow">Dokumentasi Produk &amp; Momen</span>
-          <h2 class="section-title">Galeri Foto &amp; Video</h2>
-          <p class="section-desc">Potret sajian hangat Roti'O dan video perjalanan anniversary bersama pelanggan di Indonesia.</p>
-        </div>
-        <a href="{{ route('gallery.index') }}" class="btn btn-dark">Buka Galeri Lengkap &rarr;</a>
-      </div>
-
-      @if($featuredGalleries->isNotEmpty())
-        <div class="gallery-grid">
-          @foreach($featuredGalleries as $item)
-            <article class="gallery-card">
-              <div class="gallery-media">
-                <span class="gallery-type-pill">{{ $item->isVideo() ? 'Video' : 'Foto' }}</span>
-                @if($item->isVideo())
-                  <video controls preload="metadata">
-                    <source src="{{ $item->file_url }}" type="video/mp4" />
-                    Browser Anda tidak mendukung pemutaran video.
-                  </video>
-                @else
-                  <img
-                    src="{{ $item->file_url }}"
-                    alt="{{ $item->title }}"
-                    loading="lazy"
-                    data-gallery-preview="{{ $item->file_url }}"
-                    data-gallery-title="{{ $item->title }}"
-                    data-gallery-desc="{{ $item->description }}"
-                  />
-                @endif
-              </div>
-              <div class="gallery-body">
-                <h3>{{ $item->title }}</h3>
-                <p>{{ $item->description }}</p>
-              </div>
-            </article>
-          @endforeach
-        </div>
-      @endif
-    </div>
-  </section>
-
   <!-- Widescreen Video Showcase Slider -->
   <section class="section showcase-section" id="sorotan">
     <div class="container">
@@ -366,7 +321,7 @@
   </section>
 
   <!-- Store Locator Section -->
-  <section class="section outlets-section" id="gerai">
+  <section class="section" id="gerai">
     <div class="container">
       <div class="section-header-row">
         <div>
