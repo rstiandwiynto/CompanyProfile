@@ -13,7 +13,7 @@
       badge: 'Best Seller',
       badgeHot: true,
       art: 'bun',
-      image: null,
+      image: '/assets/images/ROTIO ORIGINAL.png',
       desc: 'Roti ikonik berbentuk bulat dengan topping krim kopi renyah dan isian mentega gurih hangat yang meleleh.',
       aroma: 'Kopi panggang kuat & mentega manis',
       texture: 'Renyah di luar, lembut berongga di dalam',

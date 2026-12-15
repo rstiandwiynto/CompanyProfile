@@ -312,6 +312,13 @@ class DatabaseSeeder extends Seeder
                 'is_featured' => true,
             ],
             [
+                'title' => "Roti'O Signature Coffee Bun",
+                'description' => 'Roti ikonik hangat beraroma kopi khas dengan isian mentega gurih meleleh.',
+                'type' => Gallery::TYPE_PHOTO,
+                'file_path' => 'assets/images/ROTIO ORIGINAL.png',
+                'is_featured' => true,
+            ],
+            [
                 'title' => "Crombo'O Choco Hazelnut",
                 'description' => 'Kreasi pastry bundar berlapis renyah dengan balutan cokelat dan taburan kacang.',
                 'type' => Gallery::TYPE_PHOTO,
@@ -395,7 +402,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 14000,
                 'badge' => 'Best Seller',
                 'is_hot' => true,
-                'image' => null,
+                'image' => 'assets/images/ROTIO ORIGINAL.png',
                 'art_type' => 'bun',
                 'description' => 'Roti ikonik berbentuk bulat dengan topping krim kopi renyah dan isian mentega gurih hangat yang meleleh.',
                 'aroma' => 'Kopi panggang kuat & mentega manis',

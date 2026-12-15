@@ -575,11 +575,15 @@ textarea {
   font-weight: 800;
 }
 
-.signature-bun-svg {
+.signature-bun-svg,
+.signature-bun-img {
   width: 100%;
   max-width: 390px;
-  margin: 0.5rem auto 0;
-  filter: drop-shadow(0 18px 22px rgba(58, 31, 20, 0.12));
+  max-height: 295px;
+  object-fit: contain;
+  margin: 0.75rem auto 0;
+  filter: drop-shadow(0 18px 22px rgba(58, 31, 20, 0.16));
+  border-radius: 18px;
 }
 
 .steam {

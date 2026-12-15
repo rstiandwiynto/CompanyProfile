@@ -60,43 +60,12 @@
               <span>Baru Keluar Oven</span>
             </div>
 
-            <div class="bun-art-wrapper" aria-label="Ilustrasi Signature Coffee Bun Roti'O">
-              <svg class="signature-bun-svg" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="plateGlow" cx="50%" cy="55%" r="50%">
-                    <stop offset="0%" stop-color="#FFB800" stop-opacity="0.35"/>
-                    <stop offset="100%" stop-color="#FFB800" stop-opacity="0"/>
-                  </radialGradient>
-                  <linearGradient id="bunCrust" x1="210" y1="68" x2="210" y2="258" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#D78338"/>
-                    <stop offset="45%" stop-color="#9E511E"/>
-                    <stop offset="100%" stop-color="#5B2A10"/>
-                  </linearGradient>
-                  <linearGradient id="bunTopHighlight" x1="150" y1="78" x2="260" y2="170" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#F6B463" stop-opacity="0.85"/>
-                    <stop offset="100%" stop-color="#B86224" stop-opacity="0"/>
-                  </linearGradient>
-                  <linearGradient id="plateGrad" x1="210" y1="215" x2="210" y2="295" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FFFDF8"/>
-                    <stop offset="100%" stop-color="#EDE0CE"/>
-                  </linearGradient>
-                </defs>
-
-                <circle cx="210" cy="180" r="155" fill="url(#plateGlow)"/>
-                <path class="steam steam-1" d="M155 68C145 50 165 38 154 20" stroke="#8C4A1F" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
-                <path class="steam steam-2" d="M210 56C200 36 222 24 210 6" stroke="#8C4A1F" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
-                <path class="steam steam-3" d="M265 68C255 50 275 38 264 20" stroke="#8C4A1F" stroke-width="3.5" stroke-linecap="round" opacity="0.45"/>
-
-                <ellipse cx="210" cy="256" rx="162" ry="42" fill="#3A1F14" fill-opacity="0.14"/>
-                <ellipse cx="210" cy="248" rx="156" ry="38" fill="url(#plateGrad)" stroke="#E3D2BA" stroke-width="2"/>
-                <ellipse cx="210" cy="246" rx="122" ry="26" stroke="#F1E4D1" stroke-width="1.5"/>
-
-                <ellipse cx="210" cy="244" rx="112" ry="22" fill="#2B140A" fill-opacity="0.28"/>
-                <path d="M92 198C92 126 144 76 210 76C276 76 328 126 328 198C328 228 292 246 210 246C128 246 92 228 92 198Z" fill="url(#bunCrust)" stroke="#3A1F14" stroke-width="3"/>
-                <path d="M116 172C120 120 162 86 210 86C258 86 298 118 302 168C272 152 240 164 210 156C180 148 145 154 116 172Z" fill="url(#bunTopHighlight)"/>
-                <path d="M148 134C175 110 246 112 272 138" stroke="#F8C47E" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
-                <path d="M126 164C158 142 262 142 294 166" stroke="#4D220D" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
-              </svg>
+            <div class="bun-art-wrapper" aria-label="Foto Signature Coffee Bun Roti'O">
+              <img
+                src="{{ $signatureMenu?->image_url ?? asset('assets/images/ROTIO ORIGINAL.png') }}"
+                alt="{{ $signatureMenu->name ?? "Roti'O Signature Coffee Bun" }}"
+                class="signature-bun-img"
+              />
             </div>
 
             <div class="sensory-callout callout-top">
