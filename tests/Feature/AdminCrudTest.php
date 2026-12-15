@@ -176,4 +176,10 @@ test('admin and editor can manage product menu items with image upload', functio
 
     expect(Menu::find($menu->id))->toBeNull();
     Storage::disk('public')->assertMissing($imagePath);
+
+    // Deleted menu must not reappear on homepage
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertDontSee('Cheese Coffee Bun Spesial')
+        ->assertDontSee('Golden Butter Croissant');
 });
