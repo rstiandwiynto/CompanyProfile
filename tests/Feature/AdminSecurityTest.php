@@ -44,6 +44,22 @@ test('editor cannot access admin-only user management or website settings', func
         ->assertOk();
 
     $this->actingAs($editor)
+        ->get(route('admin.menus.index'))
+        ->assertOk();
+
+    $this->actingAs($editor)
+        ->get(route('admin.gallery.index'))
+        ->assertOk();
+
+    $this->actingAs($editor)
+        ->get(route('admin.profile.edit'))
+        ->assertForbidden();
+
+    $this->actingAs($editor)
+        ->get(route('admin.messages.index'))
+        ->assertForbidden();
+
+    $this->actingAs($editor)
         ->get(route('admin.users.index'))
         ->assertForbidden();
 

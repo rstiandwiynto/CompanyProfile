@@ -45,18 +45,18 @@
         <a href="{{ route('admin.menus.index') }}" class="{{ request()->routeIs('admin.menus.*') ? 'active' : '' }}">
           <span>Menu &amp; Produk</span>
         </a>
-        <a href="{{ route('admin.profile.edit') }}" class="{{ request()->routeIs('admin.profile.*') ? 'active' : '' }}">
-          <span>Profil Perusahaan</span>
-        </a>
         <a href="{{ route('admin.gallery.index') }}" class="{{ request()->routeIs('admin.gallery.*') ? 'active' : '' }}">
           <span>Galeri Foto &amp; Video</span>
-        </a>
-        <a href="{{ route('admin.messages.index') }}" class="{{ request()->routeIs('admin.messages.*') ? 'active' : '' }}">
-          <span>Pesan Pengunjung</span>
         </a>
 
         @if(auth()->user()->isAdmin())
           <div class="admin-nav-section">Administrasi</div>
+          <a href="{{ route('admin.profile.edit') }}" class="{{ request()->routeIs('admin.profile.*') ? 'active' : '' }}">
+            <span>Profil Perusahaan</span>
+          </a>
+          <a href="{{ route('admin.messages.index') }}" class="{{ request()->routeIs('admin.messages.*') ? 'active' : '' }}">
+            <span>Pesan Pengunjung</span>
+          </a>
           <a href="{{ route('admin.settings.edit') }}" class="{{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
             <span>Pengaturan Website</span>
           </a>

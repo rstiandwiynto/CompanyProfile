@@ -8,7 +8,7 @@ class UpdateCompanyProfileRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->hasRole('admin', 'editor') ?? false;
+        return $this->user()?->isAdmin() ?? false;
     }
 
     /**

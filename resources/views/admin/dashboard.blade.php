@@ -29,19 +29,21 @@
       <strong>{{ $stats['photos'] + $stats['videos'] }}</strong>
       <small>{{ $stats['photos'] }} Foto • {{ $stats['videos'] }} Video</small>
     </div>
-    <div class="stat-card">
-      <span>Pesan Pengunjung</span>
-      <strong>{{ $stats['total_messages'] }}</strong>
-      <small>{{ $stats['unread_messages'] }} pesan belum dibaca</small>
-    </div>
-    <div class="stat-card">
-      <span>Pengguna Terdaftar</span>
-      <strong>{{ $stats['users'] }}</strong>
-      <small>Hak akses Admin &amp; Editor</small>
-    </div>
+    @if(auth()->user()->isAdmin())
+      <div class="stat-card">
+        <span>Pesan Pengunjung</span>
+        <strong>{{ $stats['total_messages'] }}</strong>
+        <small>{{ $stats['unread_messages'] }} pesan belum dibaca</small>
+      </div>
+      <div class="stat-card">
+        <span>Pengguna Terdaftar</span>
+        <strong>{{ $stats['users'] }}</strong>
+        <small>Hak akses Admin &amp; Editor</small>
+      </div>
+    @endif
   </div>
 
-  <div class="dashboard-split">
+  <div class="dashboard-split" @if(! auth()->user()->isAdmin()) style="grid-template-columns: 1fr;" @endif>
     <section class="panel-card">
       <div class="panel-header">
         <h2>Berita Terbaru</h2>
@@ -80,42 +82,44 @@
       </div>
     </section>
 
-    <section class="panel-card">
-      <div class="panel-header">
-        <h2>Pesan Pengunjung Terbaru</h2>
-        <a href="{{ route('admin.messages.index') }}" class="btn btn-outline btn-sm">Lihat Semua</a>
-      </div>
+    @if(auth()->user()->isAdmin())
+      <section class="panel-card">
+        <div class="panel-header">
+          <h2>Pesan Pengunjung Terbaru</h2>
+          <a href="{{ route('admin.messages.index') }}" class="btn btn-outline btn-sm">Lihat Semua</a>
+        </div>
 
-      <div class="table-wrap">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>Pengirim</th>
-              <th>Subjek</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            @forelse($recentMessages as $msg)
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
               <tr>
-                <td>
-                  <a href="{{ route('admin.messages.show', $msg) }}" style="font-weight: 700; text-decoration: none;">
-                    {{ $msg->name }}
-                  </a>
-                </td>
-                <td>{{ \Illuminate\Support\Str::limit($msg->subject, 34) }}</td>
-                <td>
-                  <span class="status-pill {{ $msg->is_read ? 'status-read' : 'status-unread' }}">
-                    {{ $msg->is_read ? 'Dibaca' : 'Baru' }}
-                  </span>
-                </td>
+                <th>Pengirim</th>
+                <th>Subjek</th>
+                <th>Status</th>
               </tr>
-            @empty
-              <tr><td colspan="3">Belum ada pesan masuk.</td></tr>
-            @endforelse
-          </tbody>
-        </table>
-      </div>
-    </section>
+            </thead>
+            <tbody>
+              @forelse($recentMessages as $msg)
+                <tr>
+                  <td>
+                    <a href="{{ route('admin.messages.show', $msg) }}" style="font-weight: 700; text-decoration: none;">
+                      {{ $msg->name }}
+                    </a>
+                  </td>
+                  <td>{{ \Illuminate\Support\Str::limit($msg->subject, 34) }}</td>
+                  <td>
+                    <span class="status-pill {{ $msg->is_read ? 'status-read' : 'status-unread' }}">
+                      {{ $msg->is_read ? 'Dibaca' : 'Baru' }}
+                    </span>
+                  </td>
+                </tr>
+              @empty
+                <tr><td colspan="3">Belum ada pesan masuk.</td></tr>
+              @endforelse
+            </tbody>
+          </table>
+        </div>
+      </section>
+    @endif
   </div>
 @endsection

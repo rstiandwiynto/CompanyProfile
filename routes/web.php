@@ -61,15 +61,15 @@ Route::prefix('admin')
         Route::resource('menus', AdminMenuController::class)->except(['show']);
         Route::resource('gallery', AdminGalleryController::class)->except(['show']);
 
-        Route::get('/profile', [AdminCompanyProfileController::class, 'edit'])->name('profile.edit');
-        Route::put('/profile', [AdminCompanyProfileController::class, 'update'])->name('profile.update');
-
-        Route::get('/messages', [AdminContactMessageController::class, 'index'])->name('messages.index');
-        Route::get('/messages/{message}', [AdminContactMessageController::class, 'show'])->name('messages.show');
-        Route::patch('/messages/{message}/toggle-read', [AdminContactMessageController::class, 'toggleRead'])->name('messages.toggle-read');
-        Route::delete('/messages/{message}', [AdminContactMessageController::class, 'destroy'])->name('messages.destroy');
-
         Route::middleware('role:admin')->group(function (): void {
+            Route::get('/profile', [AdminCompanyProfileController::class, 'edit'])->name('profile.edit');
+            Route::put('/profile', [AdminCompanyProfileController::class, 'update'])->name('profile.update');
+
+            Route::get('/messages', [AdminContactMessageController::class, 'index'])->name('messages.index');
+            Route::get('/messages/{message}', [AdminContactMessageController::class, 'show'])->name('messages.show');
+            Route::patch('/messages/{message}/toggle-read', [AdminContactMessageController::class, 'toggleRead'])->name('messages.toggle-read');
+            Route::delete('/messages/{message}', [AdminContactMessageController::class, 'destroy'])->name('messages.destroy');
+
             Route::get('/settings', [AdminWebsiteSettingController::class, 'edit'])->name('settings.edit');
             Route::put('/settings', [AdminWebsiteSettingController::class, 'update'])->name('settings.update');
             Route::resource('users', AdminUserController::class)->except(['show']);
