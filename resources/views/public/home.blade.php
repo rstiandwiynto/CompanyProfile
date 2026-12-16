@@ -54,12 +54,28 @@
       <!-- Hero Visual Showcase -->
       <div class="hero-visual">
         <div class="hero-product-frame" id="heroProductFrame">
-          <div class="hero-product-stage">
-            <img
-              src="{{ $signatureMenu?->image_url ?? asset('assets/images/ROTIO ORIGINAL.png') }}"
-              alt="{{ $signatureMenu->name ?? "Roti'O Signature Coffee Bun" }}"
-              class="signature-bun-img"
-            />
+          <div class="hero-product-stage cloud-sky-stage">
+            <div class="cloud-layer cloud-back" aria-hidden="true">
+              <span class="fluffy-cloud c1"></span>
+              <span class="fluffy-cloud c2"></span>
+            </div>
+
+            <div class="cloud-sparkle s1" aria-hidden="true">✦</div>
+            <div class="cloud-sparkle s2" aria-hidden="true">✦</div>
+
+            <div class="cloud-bread-flyer">
+              <img
+                src="{{ $signatureMenu?->image_url ?? asset('assets/images/ROTIO ORIGINAL.png') }}"
+                alt="{{ $signatureMenu->name ?? "Roti'O Signature Coffee Bun" }}"
+                class="signature-bun-img"
+              />
+              <div class="bread-cloud-shadow" aria-hidden="true"></div>
+            </div>
+
+            <div class="cloud-layer cloud-front" aria-hidden="true">
+              <span class="fluffy-cloud c3"></span>
+              <span class="fluffy-cloud c4"></span>
+            </div>
           </div>
 
           <div class="hero-product-footer">

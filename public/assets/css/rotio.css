@@ -519,25 +519,149 @@ textarea {
 }
 
 .hero-product-stage {
-  background: radial-gradient(circle at center, #fff7e0 0%, #f8eed9 100%);
-  padding: 2.5rem 2rem;
+  position: relative;
+  background: linear-gradient(180deg, #dff1ff 0%, #fff7e2 68%, #f8eed9 100%);
+  padding: 2.5rem 2rem 3rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 330px;
+  min-height: 345px;
+  overflow: hidden;
+}
+
+.cloud-bread-flyer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: cloudBreadFloat 3.6s ease-in-out infinite;
 }
 
 .signature-bun-img {
   width: 100%;
-  max-width: 340px;
-  max-height: 270px;
+  max-width: 310px;
+  max-height: 245px;
   object-fit: contain;
-  filter: drop-shadow(0 16px 24px rgba(45, 24, 15, 0.14));
+  filter: drop-shadow(0 16px 22px rgba(45, 24, 15, 0.16));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-product-frame:hover .signature-bun-img {
-  transform: scale(1.04) translateY(-4px);
+  transform: scale(1.06) translateY(-6px);
+}
+
+.bread-cloud-shadow {
+  width: 150px;
+  height: 16px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(58, 31, 20, 0.22) 0%, transparent 70%);
+  animation: cloudShadowPulse 3.6s ease-in-out infinite;
+}
+
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cloud-back { z-index: 1; }
+.cloud-front { z-index: 3; }
+
+.fluffy-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(140, 180, 215, 0.18);
+}
+
+.fluffy-cloud::before,
+.fluffy-cloud::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.fluffy-cloud.c1 {
+  width: 120px;
+  height: 38px;
+  top: 34px;
+  left: -18px;
+  opacity: 0.85;
+  animation: cloudDriftRight 14s ease-in-out infinite;
+}
+.fluffy-cloud.c1::before { width: 52px; height: 52px; top: -24px; left: 18px; }
+.fluffy-cloud.c1::after { width: 40px; height: 40px; top: -16px; right: 16px; }
+
+.fluffy-cloud.c2 {
+  width: 110px;
+  height: 34px;
+  top: 56px;
+  right: -12px;
+  opacity: 0.8;
+  animation: cloudDriftLeft 16s ease-in-out infinite;
+}
+.fluffy-cloud.c2::before { width: 48px; height: 48px; top: -22px; left: 16px; }
+.fluffy-cloud.c2::after { width: 36px; height: 36px; top: -14px; right: 14px; }
+
+.fluffy-cloud.c3 {
+  width: 170px;
+  height: 46px;
+  bottom: -10px;
+  left: -20px;
+  background: rgba(255, 255, 255, 0.96);
+  animation: cloudDriftRight 11s ease-in-out infinite;
+}
+.fluffy-cloud.c3::before { width: 70px; height: 70px; top: -32px; left: 24px; }
+.fluffy-cloud.c3::after { width: 54px; height: 54px; top: -22px; right: 24px; }
+
+.fluffy-cloud.c4 {
+  width: 185px;
+  height: 48px;
+  bottom: -12px;
+  right: -24px;
+  background: rgba(255, 255, 255, 0.96);
+  animation: cloudDriftLeft 12s ease-in-out infinite;
+}
+.fluffy-cloud.c4::before { width: 74px; height: 74px; top: -34px; left: 28px; }
+.fluffy-cloud.c4::after { width: 56px; height: 56px; top: -24px; right: 26px; }
+
+.cloud-sparkle {
+  position: absolute;
+  z-index: 2;
+  color: var(--gold-500);
+  font-size: 1rem;
+  pointer-events: none;
+  animation: sparkleTwinkle 2.6s ease-in-out infinite;
+}
+.cloud-sparkle.s1 { top: 44px; right: 76px; }
+.cloud-sparkle.s2 { bottom: 92px; left: 52px; animation-delay: 1.2s; font-size: 0.85rem; }
+
+@keyframes cloudBreadFloat {
+  0%, 100% { transform: translateY(4px) rotate(-1.5deg); }
+  50% { transform: translateY(-16px) rotate(1.5deg); }
+}
+
+@keyframes cloudShadowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(0.76); opacity: 0.55; }
+}
+
+@keyframes cloudDriftRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(22px); }
+}
+
+@keyframes cloudDriftLeft {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-22px); }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
 }
 
 .hero-product-footer {
