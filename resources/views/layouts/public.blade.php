@@ -7,7 +7,7 @@
   <meta name="description" content="@yield('meta_description', ($siteSetting->site_name ?? "Roti'O") . ' (' . ($siteSetting->site_tagline ?? 'PT Sebastian Citra Indonesia') . ') — Coffee Bun hangat dengan aroma kopi khas dan mentega gurih, Pastry, serta Kopi\'O Series di seluruh Indonesia.')" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ asset('assets/css/rotio.css') }}" />
   @stack('styles')
 </head>

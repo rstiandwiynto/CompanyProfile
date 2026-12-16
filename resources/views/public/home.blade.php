@@ -9,11 +9,11 @@
 @section('content')
   <!-- Hero Section -->
   <section class="hero" id="beranda">
-    <div class="hero-bg-pattern" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-content">
         <div class="hero-pill">
-          <span class="badge-gold">Sejak {{ $sharedProfile->established_date ?? '23 Mei 2012' }}</span>
+          <span>Sejak {{ $sharedProfile->established_date ?? '23 Mei 2012' }}</span>
+          <span class="hero-pill-sep" aria-hidden="true">•</span>
           <span>{{ $sharedProfile->company_name ?? 'PT Sebastian Citra Indonesia' }}</span>
         </div>
         <h1>
@@ -25,8 +25,8 @@
 
         <div class="hero-cta-group">
           <a href="#menu" class="btn btn-primary btn-lg">
-            <span>Jelajahi Menu Hangat</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <span>Jelajahi Menu</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
           <a href="{{ route('profile') }}" class="btn btn-outline btn-lg">
             <span>Profil Perusahaan</span>
@@ -36,7 +36,7 @@
         <div class="hero-stats" aria-label="Pencapaian Roti'O Indonesia">
           <div class="stat-item">
             <strong>{{ $sharedProfile->outlets_count ?? '700+' }}</strong>
-            <span>Gerai di Seluruh Indonesia</span>
+            <span>Gerai di Indonesia</span>
           </div>
           <div class="stat-divider" aria-hidden="true"></div>
           <div class="stat-item">
@@ -53,40 +53,18 @@
 
       <!-- Hero Visual Showcase -->
       <div class="hero-visual">
-        <div class="hero-card-stage">
-          <div class="hero-bun-illustration" id="heroVisualBox">
-            <div class="oven-badge">
-              <span class="oven-temp">185°C</span>
-              <span>Baru Keluar Oven</span>
-            </div>
-
-            <div class="bun-art-wrapper" aria-label="Foto Signature Coffee Bun Roti'O">
-              <img
-                src="{{ $signatureMenu?->image_url ?? asset('assets/images/ROTIO ORIGINAL.png') }}"
-                alt="{{ $signatureMenu->name ?? "Roti'O Signature Coffee Bun" }}"
-                class="signature-bun-img"
-              />
-            </div>
-
-            <div class="sensory-callout callout-top">
-              <span class="dot"></span>
-              <div>
-                <strong>Lapisan Krim Kopi Renyah</strong>
-                <small>Aroma panggang khas yang ikonik</small>
-              </div>
-            </div>
-            <div class="sensory-callout callout-bottom">
-              <span class="dot"></span>
-              <div>
-                <strong>Inti Mentega Gurih</strong>
-                <small>Lembut meleleh di setiap gigitan</small>
-              </div>
-            </div>
+        <div class="hero-product-frame">
+          <div class="hero-product-stage">
+            <img
+              src="{{ $signatureMenu?->image_url ?? asset('assets/images/ROTIO ORIGINAL.png') }}"
+              alt="{{ $signatureMenu->name ?? "Roti'O Signature Coffee Bun" }}"
+              class="signature-bun-img"
+            />
           </div>
 
-          <div class="floating-signature-card">
+          <div class="hero-product-footer">
             <div>
-              <span class="tag-mini">Menu Ikonik #1</span>
+              <span class="tag-mini">Menu Ikonik Roti'O</span>
               <strong>{{ $signatureMenu->name ?? "Roti'O Signature Coffee Bun" }}</strong>
               <span class="price-inline">Rp {{ number_format($signatureMenu->price ?? 14000, 0, ',', '.') }}</span>
             </div>
@@ -98,29 +76,6 @@
       </div>
     </div>
   </section>
-
-  <!-- Sensory Marquee Strip -->
-  <div class="sensory-marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>★ SELALU DISAJIKAN HANGAT</span>
-      <span>•</span>
-      <span>AROMA KOPI AUTENTIK</span>
-      <span>•</span>
-      <span>MENTEGANYA GURIH MELELEH</span>
-      <span>•</span>
-      <span>{{ $sharedProfile->outlets_count ?? '700+' }} GERAI DI INDONESIA</span>
-      <span>•</span>
-      <span>STASIUN • BANDARA • MAL</span>
-      <span>•</span>
-      <span>HALAL CERTIFIED</span>
-      <span>•</span>
-      <span>SELALU DISAJIKAN HANGAT</span>
-      <span>•</span>
-      <span>AROMA KOPI AUTENTIK</span>
-      <span>•</span>
-      <span>MENTEGANYA GURIH MELELEH</span>
-    </div>
-  </div>
 
   <!-- Menu Explorer Section -->
   <section class="section menu-section" id="menu">
@@ -160,20 +115,33 @@
     <div class="container">
       <div class="identity-grid">
         <div class="identity-visual-card">
-          <div class="yellow-bag-showcase">
-            <div class="bag-badge">Tas Kuning Ikonik Roti'O</div>
-            <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="bag-svg" aria-label="Ilustrasi Identitas Kemasan Kuning Roti'O">
-              <rect x="64" y="88" width="192" height="196" rx="18" fill="#FFB800" stroke="#3A1F14" stroke-width="4"/>
-              <path d="M118 88C118 52 202 52 202 88" stroke="#3A1F14" stroke-width="7" stroke-linecap="round"/>
-              <rect x="82" y="128" width="156" height="96" rx="14" fill="#FFFDF7" stroke="#3A1F14" stroke-width="3"/>
-              <text x="160" y="176" text-anchor="middle" fill="#3A1F14" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="36">Roti'O</text>
-              <text x="160" y="202" text-anchor="middle" fill="#8C4A1F" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9" letter-spacing="1.2">FRESH FROM THE OVEN</text>
-              <circle cx="96" cy="252" r="8" fill="#3A1F14" opacity="0.15"/>
-              <circle cx="224" cy="252" r="8" fill="#3A1F14" opacity="0.15"/>
-            </svg>
-            <div class="bag-caption">
-              <strong>Mudah Dikenali Dari Kejauhan</strong>
-              <p>Perpaduan warna kuning hangat &amp; cokelat kopi menjadi ciri khas gerai serta kemasan kami di stasiun, bandara, hingga pusat perbelanjaan.</p>
+          <div class="brand-heritage-card">
+            <div class="heritage-header">
+              <img src="{{ $siteSetting?->logo_url ?? asset('assets/images/logo.png') }}" alt="Logo {{ $siteSetting->site_name ?? "Roti'O" }}" class="heritage-logo" />
+              <div>
+                <span class="heritage-eyebrow">Identitas Resmi</span>
+                <strong>{{ $sharedProfile->company_name ?? 'PT Sebastian Citra Indonesia' }}</strong>
+              </div>
+            </div>
+
+            <div class="heritage-divider"></div>
+
+            <div class="heritage-facts">
+              <div class="heritage-fact">
+                <span class="fact-label">Berdiri Sejak</span>
+                <strong>{{ $sharedProfile->established_date ?? '23 Mei 2012' }}</strong>
+                <small>Gerai pertama di Stasiun Jakarta Kota</small>
+              </div>
+              <div class="heritage-fact">
+                <span class="fact-label">Sertifikasi &amp; Mutu</span>
+                <strong>Halal MUI &amp; BPOM RI</strong>
+                <small>Bahan pilihan dipanggang segar di setiap gerai</small>
+              </div>
+              <div class="heritage-fact">
+                <span class="fact-label">Jaringan Lokasi</span>
+                <strong>Stasiun, Bandara, Mal &amp; Rumah Sakit</strong>
+                <small>Menjangkau {{ $sharedProfile->cities_count ?? '110+' }} kota di Indonesia</small>
+              </div>
             </div>
           </div>
         </div>
@@ -187,23 +155,29 @@
 
           <div class="pillars-list">
             <article class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">🎯</div>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
               <div>
                 <h3>Visi Perusahaan</h3>
                 <p>{{ $sharedProfile->vision ?? 'Menghadirkan roti dengan cita rasa khas ke seluruh pelosok dunia dan berbagi kenangan manis di setiap gigitannya.' }}</p>
               </div>
             </article>
             <article class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">🔥</div>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 3.5 4 5.5 4 9a4 4 0 1 1-8 0c0-2 1-4 2-5.5C10.5 7 12 5 12 2Z"/><path d="M5 19h14"/></svg>
+              </div>
               <div>
                 <h3>Selalu Disajikan Hangat</h3>
                 <p>Setiap batch dipanggang langsung di gerai sepanjang hari sehingga kerenyahan crust kopi dan lelehan mentega selalu optimal.</p>
               </div>
             </article>
             <article class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">☕</div>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+              </div>
               <div>
-                <h3>Sensory Branding Aroma Kopi</h3>
+                <h3>Aroma Kopi Khas</h3>
                 <p>Harum panggangan kopi autentik yang menguar dari gerai menjadi sapaan pertama bagi para komuter dan pelancong.</p>
               </div>
             </article>
@@ -359,9 +333,18 @@
           <h2 class="section-title">Kirim Pesan, Pertanyaan Kemitraan, atau Pesanan Big Order</h2>
           <p>Terhubung langsung dengan tim {{ $sharedProfile->company_name ?? 'PT Sebastian Citra Indonesia' }} untuk pemesanan acara (mulai 30 box), kerja sama lokasi, maupun layanan pelanggan.</p>
           <ul class="inquiry-benefits">
-            <li>✓ Dijamin hangat saat tiba di lokasi acara</li>
-            <li>✓ Pilihan custom Coffee Bun, Pastry, dan Kopi'O Series</li>
-            <li>✓ Dukungan pengiriman dari gerai terdekat di kota Anda</li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Dijamin hangat saat tiba di lokasi acara</span>
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Pilihan custom Coffee Bun, Pastry, dan Kopi'O Series</span>
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Dukungan pengiriman dari gerai terdekat di kota Anda</span>
+            </li>
           </ul>
 
           <div class="social-links-row">

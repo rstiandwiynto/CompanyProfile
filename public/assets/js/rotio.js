@@ -277,7 +277,6 @@
   const mobileNav = document.getElementById('mobileNav');
   const siteHeader = document.getElementById('siteHeader');
   const backToTopBtn = document.getElementById('backToTopBtn');
-  const heroVisualBox = document.getElementById('heroVisualBox');
 
   function formatIDR(num) {
     return 'Rp ' + num.toLocaleString('id-ID');
@@ -438,7 +437,7 @@
           <strong style="display:block;font-size:0.95rem;color:#3a1f14;margin-bottom:4px;">${o.name}</strong>
           <span style="display:inline-block;background:#fff5d6;color:#3a1f14;font-weight:700;font-size:0.72rem;padding:2px 8px;border-radius:999px;margin-bottom:6px;">${o.type} • ${o.city}</span>
           <p style="margin:0 0 6px;font-size:0.8rem;color:#6f5243;">${o.address}</p>
-          <small style="font-weight:700;color:#1b7f4b;">🕒 ${o.hours}</small>
+          <small style="font-weight:600;color:#1b7f4b;">Buka: ${o.hours}</small>
         </div>
       `);
       marker.addTo(outletMarkerLayer);
@@ -480,7 +479,10 @@
         <h3>${o.name}</h3>
         <p>${o.address} — <strong>${o.city}</strong></p>
         <div class="outlet-footer">
-          <span>🕒 ${o.hours}</span>
+          <span class="outlet-hours">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            ${o.hours}
+          </span>
           <button type="button" class="btn btn-ghost btn-sm" data-focus-outlet="${o.id}">Lihat di Peta</button>
         </div>
       </article>`
@@ -596,7 +598,7 @@
       '.hero-visual',
       '.section-header-row',
       '.section-header-center',
-      '.yellow-bag-showcase',
+      '.brand-heritage-card',
       '.pillar-card',
       '.news-card',
       '.gallery-card',
@@ -665,21 +667,6 @@
       }
 
       requestAnimationFrame(tick);
-    });
-  }
-
-  function initHeroParallax() {
-    if (!heroVisualBox || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    heroVisualBox.addEventListener('mousemove', (e) => {
-      const rect = heroVisualBox.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      heroVisualBox.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
-    });
-
-    heroVisualBox.addEventListener('mouseleave', () => {
-      heroVisualBox.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
     });
   }
 
@@ -815,5 +802,4 @@
   renderOutlets();
   initScrollReveal();
   initCountUpStats();
-  initHeroParallax();
 })();
