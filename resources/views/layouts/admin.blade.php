@@ -6,23 +6,29 @@
   <title>@yield('title', 'Admin Panel') — {{ $siteSetting->site_name ?? "Roti'O" }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}" />
 </head>
 <body>
-  <div class="admin-shell">
-    <aside class="admin-sidebar">
-      <a href="{{ route('admin.dashboard') }}" class="admin-brand">
-        <span class="admin-brand-logo">
-          @if($siteSetting?->logo_url)
-            <img src="{{ $siteSetting->logo_url }}" alt="Logo" />
-          @endif
-        </span>
-        <div>
-          <strong>{{ $siteSetting->site_name ?? "Roti'O" }}</strong>
-          <small>CMS &amp; Admin Panel</small>
-        </div>
-      </a>
+  <div class="admin-shell" id="adminShell">
+    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop" aria-hidden="true"></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Navigasi Sidebar Admin">
+      <div class="admin-sidebar-head">
+        <a href="{{ route('admin.dashboard') }}" class="admin-brand">
+          <span class="admin-brand-logo">
+            @if($siteSetting?->logo_url)
+              <img src="{{ $siteSetting->logo_url }}" alt="Logo" />
+            @endif
+          </span>
+          <div>
+            <strong>{{ $siteSetting->site_name ?? "Roti'O" }}</strong>
+            <small>CMS &amp; Admin Panel</small>
+          </div>
+        </a>
+
+        <button type="button" class="admin-sidebar-close" id="adminSidebarClose" aria-label="Tutup menu navigasi">&times;</button>
+      </div>
 
       <nav class="admin-nav" aria-label="Menu Admin">
         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
@@ -81,8 +87,13 @@
 
     <div class="admin-main">
       <header class="admin-topbar">
-        <h1>@yield('page_title', 'Dashboard')</h1>
-        <div>
+        <div class="admin-topbar-left">
+          <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="adminSidebar">
+            <span></span><span></span><span></span>
+          </button>
+          <h1>@yield('page_title', 'Dashboard')</h1>
+        </div>
+        <div class="admin-topbar-actions">
           @yield('topbar_actions')
         </div>
       </header>
@@ -111,5 +122,45 @@
       </div>
     </div>
   </div>
+
+  <script>
+    (() => {
+      const shell = document.getElementById('adminShell');
+      const toggleBtn = document.getElementById('adminMenuToggle');
+      const closeBtn = document.getElementById('adminSidebarClose');
+      const backdrop = document.getElementById('adminSidebarBackdrop');
+      const sidebar = document.getElementById('adminSidebar');
+      if (!shell || !toggleBtn || !sidebar) return;
+
+      function setOpen(isOpen) {
+        shell.classList.toggle('sidebar-open', isOpen);
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        setOpen(!shell.classList.contains('sidebar-open'));
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+      if (backdrop) backdrop.addEventListener('click', () => setOpen(false));
+
+      sidebar.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && shell.classList.contains('sidebar-open')) {
+          setOpen(false);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 960 && shell.classList.contains('sidebar-open')) {
+          setOpen(false);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
