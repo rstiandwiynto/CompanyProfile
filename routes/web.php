@@ -18,9 +18,9 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 /*
-|--------------------------------------------------------------------------
-| Public Company Profile Routes
-|--------------------------------------------------------------------------
+|
+| Public Company Profile Routes -nya
+|
 */
 Route::get('/', HomeController::class)->name('home');
 Route::get('/profil', ProfileController::class)->name('profile');
@@ -33,9 +33,9 @@ Route::post('/kontak', [ContactController::class, 'store'])
     ->name('contact.store');
 
 /*
-|--------------------------------------------------------------------------
-| Authentication Routes
-|--------------------------------------------------------------------------
+|
+| Authentication Routes -nya
+|
 */
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])
@@ -46,9 +46,9 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
 /*
-|--------------------------------------------------------------------------
-| Admin Panel Routes (Protected by Auth & Role Middleware)
-|--------------------------------------------------------------------------
+|
+| Admin Panel Routes -nya (Protected by Auth & Role Middleware)
+|
 */
 Route::prefix('admin')
     ->name('admin.')
