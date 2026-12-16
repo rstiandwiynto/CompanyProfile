@@ -53,7 +53,7 @@
 
       <!-- Hero Visual Showcase -->
       <div class="hero-visual">
-        <div class="hero-product-frame">
+        <div class="hero-product-frame" id="heroProductFrame">
           <div class="hero-product-stage">
             <img
               src="{{ $signatureMenu?->image_url ?? asset('assets/images/ROTIO ORIGINAL.png') }}"
