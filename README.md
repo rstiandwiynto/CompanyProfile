@@ -60,11 +60,11 @@ Aplikasi web **Company Profile** berbasis framework **Laravel** untuk **PT Sebas
     DB_CONNECTION=mysql
     DB_HOST=127.0.0.1
     DB_PORT=3306
-    DB_DATABASE=CompanyRotiO
+    DB_DATABASE=companyrotio
     DB_USERNAME=root
     DB_PASSWORD=
     ```
-3. **Buat database `CompanyRotiO` di MySQL/MariaDB.**
+3. **Buat database `companyrotio` di MySQL/MariaDB.**
 4. **Generate application key (jika belum ada):**
     ```bash
     php artisan key:generate
