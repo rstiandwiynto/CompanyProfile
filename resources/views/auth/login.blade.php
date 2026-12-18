@@ -39,7 +39,7 @@
       @csrf
       <div class="form-group">
         <label for="email">Email</label>
-        <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="admin@rotio.id" />
+        <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus placeholder="nama@rotio.id" />
       </div>
 
       <div class="form-group">
