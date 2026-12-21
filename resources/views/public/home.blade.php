@@ -7,13 +7,12 @@
 @endpush
 
 @section('content')
-  <!-- Hero Section -->
-  <section class="hero" id="beranda">
+  <!-- Hero Section (Bold Solid Coffee Banner + Asymmetric Showcase) -->
+  <section class="hero hero-editorial" id="beranda">
     <div class="container hero-grid">
       <div class="hero-content">
         <div class="hero-pill">
-          <span>Sejak {{ $sharedProfile->established_date ?? '23 Mei 2012' }}</span>
-          <span class="hero-pill-sep" aria-hidden="true">•</span>
+          <span class="pulse-dot" aria-hidden="true"></span>
           <span>{{ $sharedProfile->company_name ?? 'PT Sebastian Citra Indonesia' }}</span>
         </div>
         <h1>
@@ -28,7 +27,7 @@
             <span>Jelajahi Menu</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a href="{{ route('profile') }}" class="btn btn-outline btn-lg">
+          <a href="{{ route('profile') }}" class="btn btn-hero-outline btn-lg">
             <span>Profil Perusahaan</span>
           </a>
         </div>
@@ -51,13 +50,13 @@
         </div>
       </div>
 
-      <!-- Hero Visual Showcase -->
+      <!-- Hero Visual Showcase with awan.png -->
       <div class="hero-visual">
         <div class="hero-product-frame" id="heroProductFrame">
           <div class="hero-product-stage cloud-sky-stage">
             <div class="cloud-layer cloud-back" aria-hidden="true">
-              <span class="fluffy-cloud c1"></span>
-              <span class="fluffy-cloud c2"></span>
+              <img src="{{ asset('assets/images/awan.png') }}" alt="" class="cloud-img c1" />
+              <img src="{{ asset('assets/images/awan.png') }}" alt="" class="cloud-img c2" />
             </div>
 
             <div class="cloud-sparkle s1" aria-hidden="true">✦</div>
@@ -73,8 +72,8 @@
             </div>
 
             <div class="cloud-layer cloud-front" aria-hidden="true">
-              <span class="fluffy-cloud c3"></span>
-              <span class="fluffy-cloud c4"></span>
+              <img src="{{ asset('assets/images/awan.png') }}" alt="" class="cloud-img c3" />
+              <img src="{{ asset('assets/images/awan.png') }}" alt="" class="cloud-img c4" />
             </div>
           </div>
 
@@ -91,6 +90,10 @@
         </div>
       </div>
     </div>
+
+    <a href="#menu" class="hero-scroll-badge" aria-label="Gulir ke daftar menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+    </a>
   </section>
 
   <!-- Menu Explorer Section -->
@@ -126,82 +129,49 @@
     </div>
   </section>
 
-  <!-- Brand Identity & Profile Summary Section -->
+  <!-- Brand Identity & Profile Summary Section (Asymmetric Block Style) -->
   <section class="section identity-section" id="keunggulan">
     <div class="container">
-      <div class="identity-grid">
-        <div class="identity-visual-card">
-          <div class="brand-heritage-card">
-            <div class="heritage-header">
-              <img src="{{ $siteSetting?->logo_url ?? asset('assets/images/logo.png') }}" alt="Logo {{ $siteSetting->site_name ?? "Roti'O" }}" class="heritage-logo" />
-              <div>
-                <span class="heritage-eyebrow">Identitas Resmi</span>
-                <strong>{{ $sharedProfile->company_name ?? 'PT Sebastian Citra Indonesia' }}</strong>
-              </div>
+      <div class="asymmetric-feature">
+        <div class="asymmetric-media">
+          <div class="collage-grid">
+            <div class="collage-tile tile-gold">
+              <img src="{{ asset('assets/images/ROTIO ORIGINAL.png') }}" alt="Roti'O Original Coffee Bun" loading="lazy" />
             </div>
-
-            <div class="heritage-divider"></div>
-
-            <div class="heritage-facts">
-              <div class="heritage-fact">
-                <span class="fact-label">Berdiri Sejak</span>
-                <strong>{{ $sharedProfile->established_date ?? '23 Mei 2012' }}</strong>
-                <small>Gerai pertama di Stasiun Jakarta Kota</small>
-              </div>
-              <div class="heritage-fact">
-                <span class="fact-label">Sertifikasi &amp; Mutu</span>
-                <strong>Halal MUI &amp; BPOM RI</strong>
-                <small>Bahan pilihan dipanggang segar di setiap gerai</small>
-              </div>
-              <div class="heritage-fact">
-                <span class="fact-label">Jaringan Lokasi</span>
-                <strong>Stasiun, Bandara, Mal &amp; Rumah Sakit</strong>
-                <small>Menjangkau {{ $sharedProfile->cities_count ?? '110+' }} kota di Indonesia</small>
-              </div>
+            <div class="collage-tile tile-cream">
+              <img src="{{ asset("assets/images/CROMBO'O.png") }}" alt="Crombo'O Roti'O" loading="lazy" />
+            </div>
+            <div class="collage-tile tile-cream">
+              <img src="{{ asset('assets/images/BUTTERSCOTCH LATTE.png') }}" alt="Butterscotch Latte" loading="lazy" />
+            </div>
+            <div class="collage-tile tile-warm">
+              <img src="{{ asset('assets/images/CHOCOLATE PASTRY.png') }}" alt="Chocolate Pastry" loading="lazy" />
             </div>
           </div>
         </div>
 
-        <div class="identity-content">
-          <span class="section-eyebrow">Tentang {{ $sharedProfile->company_name ?? 'PT Sebastian Citra Indonesia' }}</span>
-          <h2 class="section-title">Dari Stasiun Kota Jakarta, Menghangatkan Penjuru Nusantara.</h2>
-          <p class="identity-lead">
+        <div class="asymmetric-content-block">
+          <span class="section-eyebrow eyebrow-gold">Tentang {{ $sharedProfile->company_name ?? 'PT Sebastian Citra Indonesia' }}</span>
+          <h2 class="section-title title-light">Bukan Sekadar Roti Kopi Biasa.</h2>
+          <p class="asymmetric-lead">
             {{ $sharedProfile->purpose ?? "Menghadirkan sajian roti kopi panggang hangat berkualitas tinggi yang halal dan ramah di kantong seluruh masyarakat Indonesia." }}
           </p>
 
-          <div class="pillars-list">
-            <article class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-              </div>
-              <div>
-                <h3>Visi Perusahaan</h3>
-                <p>{{ $sharedProfile->vision ?? 'Menghadirkan roti dengan cita rasa khas ke seluruh pelosok dunia dan berbagi kenangan manis di setiap gigitannya.' }}</p>
-              </div>
-            </article>
-            <article class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 3.5 4 5.5 4 9a4 4 0 1 1-8 0c0-2 1-4 2-5.5C10.5 7 12 5 12 2Z"/><path d="M5 19h14"/></svg>
-              </div>
-              <div>
-                <h3>Selalu Disajikan Hangat</h3>
-                <p>Setiap batch dipanggang langsung di gerai sepanjang hari sehingga kerenyahan crust kopi dan lelehan mentega selalu optimal.</p>
-              </div>
-            </article>
-            <article class="pillar-card">
-              <div class="pillar-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
-              </div>
-              <div>
-                <h3>Aroma Kopi Khas</h3>
-                <p>Harum panggangan kopi autentik yang menguar dari gerai menjadi sapaan pertama bagi para komuter dan pelancong.</p>
-              </div>
-            </article>
+          <div class="asymmetric-highlights">
+            <div class="asymmetric-highlight-item">
+              <strong>Halal MUI &amp; BPOM RI</strong>
+              <span>Bahan pilihan dipanggang segar di setiap gerai sepanjang hari.</span>
+            </div>
+            <div class="asymmetric-highlight-item">
+              <strong>Aroma Kopi Khas</strong>
+              <span>Harum panggangan kopi autentik yang selalu dinanti para komuter dan pelancong.</span>
+            </div>
           </div>
 
-          <div style="margin-top: 1.5rem;">
-            <a href="{{ route('profile') }}" class="btn btn-dark">Lihat Visi, Misi &amp; Sejarah Lengkap &rarr;</a>
-          </div>
+          <a href="{{ route('profile') }}" class="btn btn-primary btn-lg">
+            <span>Kenali Profil Lengkap</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </div>

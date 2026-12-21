@@ -4,9 +4,8 @@
 
 @section('content')
   <section class="page-hero">
-    <div class="hero-bg-pattern" aria-hidden="true"></div>
-    <div class="container" style="position: relative;">
-      <span class="section-eyebrow">Kabar &amp; Publikasi Resmi</span>
+    <div class="container">
+      <span class="section-eyebrow eyebrow-gold">Kabar &amp; Publikasi Resmi</span>
       <h1>Berita &amp; Artikel Roti'O</h1>
       <p>Temukan kabar peluncuran menu, pembukaan gerai baru, promo spesial, serta kegiatan PT Sebastian Citra Indonesia.</p>
     </div>

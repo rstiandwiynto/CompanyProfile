@@ -4,13 +4,12 @@
 
 @section('content')
   <section class="page-hero">
-    <div class="hero-bg-pattern" aria-hidden="true"></div>
-    <div class="container" style="position: relative; max-width: 880px;">
+    <div class="container" style="max-width: 880px;">
       <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
         <a href="{{ route('news.index', ['kategori' => $article->category?->slug]) }}" class="news-cat-badge" style="text-decoration: none;">
           {{ $article->category?->name }}
         </a>
-        <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">
+        <span style="font-size: 0.88rem; color: var(--cream-200); font-weight: 600;">
           {{ $article->published_at?->translatedFormat('d F Y') }}
           @if($article->author)
             • Oleh {{ $article->author->name }}

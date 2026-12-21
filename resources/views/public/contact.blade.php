@@ -4,9 +4,8 @@
 
 @section('content')
   <section class="page-hero">
-    <div class="hero-bg-pattern" aria-hidden="true"></div>
-    <div class="container" style="position: relative;">
-      <span class="section-eyebrow">Hubungi Kami</span>
+    <div class="container">
+      <span class="section-eyebrow eyebrow-gold">Hubungi Kami</span>
       <h1>Kontak &amp; Media Sosial</h1>
       <p>Sampaikan pertanyaan, saran, permohonan kemitraan, atau pemesanan jumlah besar langsung kepada tim kami.</p>
     </div>
@@ -87,20 +86,25 @@
           </div>
         </div>
 
-        <form class="inquiry-form" method="POST" action="{{ route('contact.store') }}">
+        <form class="inquiry-form contact-form-modern" method="POST" action="{{ route('contact.store') }}">
           @csrf
+          <div class="form-card-header">
+            <h3>Kirim Pesan Langsung</h3>
+            <p>Isi formulir di bawah ini, tim kami akan segera merespons pesan Anda.</p>
+          </div>
+
           @if(session('success'))
             <div class="alert alert-success" style="margin-bottom: 0;">{{ session('success') }}</div>
           @endif
 
           <div class="form-row">
             <label>
-              <span>Nama Lengkap *</span>
+              <span>Nama Lengkap <em class="req-star">*</em></span>
               <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama Anda / Instansi" />
               @error('name')<small class="field-error">{{ $message }}</small>@enderror
             </label>
             <label>
-              <span>Email *</span>
+              <span>Email <em class="req-star">*</em></span>
               <input type="email" name="email" value="{{ old('email') }}" required placeholder="nama@email.com" />
               @error('email')<small class="field-error">{{ $message }}</small>@enderror
             </label>
@@ -112,17 +116,20 @@
               @error('phone')<small class="field-error">{{ $message }}</small>@enderror
             </label>
             <label>
-              <span>Subjek Pesan *</span>
+              <span>Subjek Pesan <em class="req-star">*</em></span>
               <input type="text" name="subject" value="{{ old('subject') }}" required placeholder="Contoh: Big Order / Kemitraan" />
               @error('subject')<small class="field-error">{{ $message }}</small>@enderror
             </label>
           </div>
           <label>
-            <span>Pesan *</span>
+            <span>Pesan <em class="req-star">*</em></span>
             <textarea name="message" rows="5" required placeholder="Tuliskan pesan Anda secara lengkap (minimal 10 karakter)...">{{ old('message') }}</textarea>
             @error('message')<small class="field-error">{{ $message }}</small>@enderror
           </label>
-          <button type="submit" class="btn btn-primary btn-lg btn-block">Kirim Pesan Sekarang</button>
+          <button type="submit" class="btn btn-primary btn-lg btn-block submit-pill-btn">
+            <span>Kirim Pesan Sekarang</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
         </form>
       </div>
     </div>

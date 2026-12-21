@@ -812,6 +812,55 @@
     }
   });
 
+  function initPageTransitions() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const resetTransitionState = () => {
+      document.body.classList.remove('page-is-leaving');
+    };
+
+    window.addEventListener('pageshow', resetTransitionState);
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      if (link.hasAttribute('download')) return;
+
+      const targetAttr = link.getAttribute('target');
+      if (targetAttr && targetAttr !== '_self') return;
+
+      const rawHref = link.getAttribute('href') || '';
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+        return;
+      }
+
+      let destUrl;
+      try {
+        destUrl = new URL(link.href, window.location.href);
+      } catch {
+        return;
+      }
+
+      if (destUrl.origin !== window.location.origin) return;
+
+      // Skip same-page hash jumps
+      const samePath = destUrl.pathname === window.location.pathname && destUrl.search === window.location.search;
+      if (samePath) return;
+
+      e.preventDefault();
+      document.body.classList.add('page-is-leaving');
+
+      setTimeout(() => {
+        window.location.href = destUrl.href;
+      }, 190);
+    });
+  }
+
   renderMenu();
   initShowcaseSlider();
   initOutletMap();
@@ -819,4 +868,5 @@
   initScrollReveal();
   initCountUpStats();
   initHeroCardTilt();
+  initPageTransitions();
 })();

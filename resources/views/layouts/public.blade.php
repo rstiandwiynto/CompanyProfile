@@ -58,8 +58,6 @@
       <div class="header-actions">
         @auth
           <a href="{{ route('admin.dashboard') }}" class="btn btn-ghost btn-sm hide-mobile">Admin Panel</a>
-        @else
-          <a href="{{ route('login') }}" class="btn btn-ghost btn-sm hide-mobile">Masuk Admin</a>
         @endauth
 
         <a href="{{ route('contact.index') }}" class="btn btn-primary btn-sm hide-mobile">Hubungi Kami</a>
@@ -79,8 +77,6 @@
       <a href="{{ route('contact.index') }}">Kontak &amp; Media Sosial</a>
       @auth
         <a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
-      @else
-        <a href="{{ route('login') }}">Login Admin</a>
       @endauth
     </div>
   </header>
@@ -99,7 +95,7 @@
             <small>{{ $siteSetting->site_tagline ?? 'PT Sebastian Citra Indonesia' }}</small>
           </span>
         </div>
-        <p>Menghadirkan cita rasa roti kopi hangat, pastry renyah, dan minuman kopi pilihan di lebih dari {{ $sharedProfile->outlets_count ?? '700+' }} gerai di seluruh Indonesia sejak 2012.</p>
+        <p>Menghadirkan cita rasa roti kopi hangat, pastry renyah, dan minuman kopi pilihan di lebih dari {{ $sharedProfile->outlets_count ?? '700+' }} gerai di seluruh Indonesia.</p>
         <div class="trust-badges">
           <span>Halal MUI</span>
           <span>BPOM RI</span>

@@ -4,9 +4,8 @@
 
 @section('content')
   <section class="page-hero">
-    <div class="hero-bg-pattern" aria-hidden="true"></div>
-    <div class="container" style="position: relative;">
-      <span class="section-eyebrow">Dokumentasi Visual</span>
+    <div class="container">
+      <span class="section-eyebrow eyebrow-gold">Dokumentasi Visual</span>
       <h1>Galeri Foto &amp; Video Roti'O</h1>
       <p>Kumpulan foto produk unggulan, identitas gerai, serta video perjalanan hangat PT Sebastian Citra Indonesia.</p>
     </div>
