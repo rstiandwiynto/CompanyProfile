@@ -11,121 +11,100 @@
     </div>
   </section>
 
-  <!-- Asymmetric Feature Block (Inspired by "Not just any chips") -->
-  <section class="section">
+  <!-- Full-Bleed Split Editorial Section: Visi & Tujuan (Logo + Warm Solid Color) -->
+  <section class="editorial-split">
+    <div class="editorial-split-visual">
+      <img
+        src="{{ $siteSetting?->logo_url ?? asset('assets/images/logo.png') }}"
+        alt="Logo {{ $siteSetting->site_name ?? "Roti'O" }}"
+        class="editorial-logo-showcase"
+      />
+    </div>
+
+    <div class="editorial-split-copy">
+      <div class="editorial-copy-inner">
+        <span class="section-eyebrow eyebrow-gold">Visi &amp; Tujuan Perusahaan</span>
+        <h2 class="section-title title-light">Bukan Sekadar Roti Hangat Biasa.</h2>
+        <p class="editorial-lead">{{ $profile->vision }}</p>
+        <p class="editorial-body">{{ $profile->purpose }}</p>
+
+        <a href="{{ route('contact.index') }}" class="btn btn-primary btn-lg">
+          <span>Hubungi Kami</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open Typographic Metrics Strip (Zero Card Clutter) -->
+  <section class="editorial-metrics-band">
     <div class="container">
-      <div class="asymmetric-feature">
-        <div class="asymmetric-media">
-          <div class="collage-grid">
-            <div class="collage-tile tile-gold">
-              <img src="{{ asset('assets/images/ROTIO ORIGINAL.png') }}" alt="Roti'O Signature Coffee Bun" />
-            </div>
-            <div class="collage-tile tile-cream">
-              <img src="{{ asset('assets/images/MARTABAK CROISSANT.png') }}" alt="Martabak Croissant Roti'O" />
-            </div>
-            <div class="collage-tile tile-cream">
-              <img src="{{ asset('assets/images/ICE LYCHEE TEA.png') }}" alt="Ice Lychee Tea Roti'O" />
-            </div>
-            <div class="collage-tile tile-warm">
-              <img src="{{ asset('assets/images/CHCOCOLATE BROWN SUGAR.png') }}" alt="Chocolate Brown Sugar Roti'O" />
-            </div>
-          </div>
+      <div class="editorial-metrics-row">
+        <div class="editorial-metric">
+          <strong>{{ $profile->outlets_count ?? '700+' }}</strong>
+          <span>Gerai di Seluruh Indonesia</span>
+          <a href="{{ route('home') }}#gerai">Lihat peta sebaran &rarr;</a>
         </div>
 
-        <div class="asymmetric-content-block">
-          <span class="section-eyebrow eyebrow-gold">Visi &amp; Tujuan Perusahaan</span>
-          <h2 class="section-title title-light">Bukan Sekadar Roti Hangat Biasa.</h2>
-          <p class="asymmetric-lead">{{ $profile->vision }}</p>
-          <p class="asymmetric-subtext">{{ $profile->purpose }}</p>
+        <div class="editorial-metric-divider" aria-hidden="true"></div>
 
-          <a href="{{ route('contact.index') }}" class="btn btn-primary btn-lg">
-            <span>Hubungi Kami</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
+        <div class="editorial-metric">
+          <strong>{{ $profile->cities_count ?? '110+' }}</strong>
+          <span>Kota &amp; Titik Transit</span>
+          <a href="{{ route('news.index') }}">Kabar ekspansi gerai &rarr;</a>
+        </div>
+
+        <div class="editorial-metric-divider" aria-hidden="true"></div>
+
+        <div class="editorial-metric">
+          <strong>{{ $profile->employees_count ?? '2.000+' }}</strong>
+          <span>Karyawan Profesional</span>
+          <a href="{{ route('contact.index') }}">Info kemitraan &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Vertical Story Cards (Inspired by "Taste the good stuff") -->
-  <section class="section section-cream-band">
+  <!-- Open Editorial Layout: Misi & Sejarah (No Boxed Cards) -->
+  <section class="section editorial-narrative-section">
     <div class="container">
-      <div class="section-header-row">
-        <div>
-          <span class="section-eyebrow">Skala &amp; Jangkauan</span>
-          <h2 class="section-title">Tumbuh Bersama Pelanggan Indonesia.</h2>
-        </div>
-        <a href="{{ route('gallery.index') }}" class="btn btn-outline">Lihat Galeri &rarr;</a>
-      </div>
-
-      <div class="story-cards-grid">
-        <article class="story-card">
-          <div class="story-card-photo photo-cream">
-            <img src="{{ asset('assets/images/ROTIO ORIGINAL.png') }}" alt="Gerai Roti'O di Indonesia" loading="lazy" />
-          </div>
-          <div class="story-card-overlay overlay-coffee">
-            <strong class="story-stat">{{ $profile->outlets_count ?? '700+' }}</strong>
-            <span class="story-label">Gerai di Indonesia</span>
-            <a href="{{ route('home') }}#gerai" class="story-pill-btn">Lihat Peta &rarr;</a>
-          </div>
-        </article>
-
-        <article class="story-card">
-          <div class="story-card-photo photo-gold">
-            <img src="{{ asset("assets/images/CROMBO'O.png") }}" alt="Jangkauan Kota Roti'O" loading="lazy" />
-          </div>
-          <div class="story-card-overlay overlay-caramel">
-            <strong class="story-stat">{{ $profile->cities_count ?? '110+' }}</strong>
-            <span class="story-label">Kota &amp; Titik Transit</span>
-            <a href="{{ route('news.index') }}" class="story-pill-btn">Kabar Gerai &rarr;</a>
-          </div>
-        </article>
-
-        <article class="story-card">
-          <div class="story-card-photo photo-warm">
-            <img src="{{ asset('assets/images/BUTTERSCOTCH LATTE.png') }}" alt="Tim Roti'O Profesional" loading="lazy" />
-          </div>
-          <div class="story-card-overlay overlay-espresso">
-            <strong class="story-stat">{{ $profile->employees_count ?? '2.000+' }}</strong>
-            <span class="story-label">Karyawan Profesional</span>
-            <a href="{{ route('contact.index') }}" class="story-pill-btn">Kemitraan &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Asymmetric Misi & Sejarah Block -->
-  <section class="section">
-    <div class="container">
-      <div class="profile-story-split">
-        <article class="profile-story-light">
+      <div class="editorial-narrative-grid">
+        <div class="editorial-col-mission">
           <span class="section-eyebrow">Komitmen Kami</span>
           <h2 class="section-title">Misi Perusahaan</h2>
-          <ol class="mission-list mission-list-styled">
+          <ol class="editorial-mission-list">
             @foreach($profile->missionList() as $missionItem)
-              <li>{{ $missionItem }}</li>
+              <li>
+                <span class="mission-num">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                <p>{{ $missionItem }}</p>
+              </li>
             @endforeach
           </ol>
-        </article>
+        </div>
 
-        <article class="profile-story-solid">
-          <span class="section-eyebrow eyebrow-gold">Perjalanan Brand</span>
-          <h2 class="section-title title-light">Sejarah Singkat Roti'O</h2>
-          <div class="profile-history-copy">
+        <div class="editorial-col-history">
+          <span class="section-eyebrow">Perjalanan Brand</span>
+          <h2 class="section-title">Sejarah Singkat Roti'O</h2>
+          <div class="editorial-history-text">
             @foreach(preg_split('/\r\n\r\n|\n\n/', (string) $profile->history) as $paragraph)
               @if(trim($paragraph) !== '')
                 <p>{{ trim($paragraph) }}</p>
               @endif
             @endforeach
           </div>
+
           @if($profile->founder)
-            <div class="profile-founder-badge">
+            <div class="editorial-founder-note">
               <span>Didirikan oleh</span>
               <strong>{{ $profile->founder }}</strong>
             </div>
           @endif
-        </article>
+
+          <div class="editorial-history-cta">
+            <a href="{{ route('gallery.index') }}" class="btn btn-dark">Jelajahi Galeri Kami &rarr;</a>
+            <a href="{{ route('news.index') }}" class="btn btn-outline">Baca Berita Terbaru</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
