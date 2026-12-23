@@ -393,57 +393,57 @@ textarea {
   background: var(--cream-100);
 }
 
-/* Hero Section — Solid Coffee Brown Banner (Reference Layout Style) */
+/* Hero Section — Warm Butter Cream Banner (Matches Roti'O Logo Palette) */
 .hero {
   position: relative;
   overflow: visible;
   padding: 4rem 0 5rem;
-  background: var(--coffee-900);
-  color: var(--cream-50);
-  border-bottom: none;
+  background: #fff8e6;
+  color: var(--text-main);
+  border-bottom: 1px solid #f0dfb5;
 }
 
 .hero-editorial .hero-pill {
-  background: var(--coffee-800);
-  border: 1px solid rgba(255, 201, 51, 0.28);
-  color: var(--gold-200);
+  background: #ffffff;
+  border: 1px solid #ecd9b0;
+  color: #5a341b;
 }
 
 .hero-editorial h1 {
-  color: #ffffff;
+  color: #3a2112;
 }
 
 .hero-editorial .hero-subtitle {
-  color: var(--cream-200);
+  color: #6b4c35;
 }
 
 .btn-hero-outline {
   background: transparent;
-  color: var(--cream-50);
-  border: 2px solid rgba(255, 232, 158, 0.55);
+  color: #3a2112;
+  border: 2px solid #5a341b;
 }
 
 .btn-hero-outline:hover {
-  background: var(--cream-50);
-  color: var(--coffee-950);
-  border-color: var(--cream-50);
+  background: #5a341b;
+  color: #fffdf8;
+  border-color: #5a341b;
   transform: translateY(-2px);
 }
 
 .hero-editorial .hero-stats {
-  border-top-color: rgba(255, 232, 158, 0.2);
+  border-top-color: #ead8b0;
 }
 
 .hero-editorial .stat-item strong {
-  color: var(--gold-400);
+  color: #5a341b;
 }
 
 .hero-editorial .stat-item span {
-  color: var(--cream-200);
+  color: #6b4c35;
 }
 
 .hero-editorial .stat-divider {
-  background: rgba(255, 232, 158, 0.25);
+  background: #e5d1a6;
 }
 
 .hero-scroll-badge {
@@ -475,9 +475,9 @@ textarea {
   position: relative;
   overflow: hidden;
   padding: 3.5rem 0 3.25rem;
-  background: #4a2b18;
-  color: var(--cream-50);
-  border-bottom: none;
+  background: #fff8e6;
+  color: var(--text-main);
+  border-bottom: 1px solid #f0dfb5;
 }
 
 .page-hero h1 {
@@ -485,11 +485,11 @@ textarea {
   font-size: clamp(2rem, 3.6vw, 3rem);
   line-height: 1.15;
   margin: 0 0 0.75rem;
-  color: #ffffff;
+  color: #3a2112;
 }
 
 .page-hero p {
-  color: var(--cream-200);
+  color: #6b4c35;
   max-width: 660px;
   margin: 0;
   font-size: 1.03rem;
@@ -497,10 +497,13 @@ textarea {
 
 .eyebrow-gold,
 .section-eyebrow.eyebrow-gold,
-.page-hero .eyebrow-gold,
 .asymmetric-content-block .eyebrow-gold,
 .profile-story-solid .eyebrow-gold {
   color: var(--gold-400);
+}
+
+.page-hero .eyebrow-gold {
+  color: #b86b19;
 }
 
 .title-light,
@@ -541,13 +544,13 @@ textarea {
   font-size: clamp(2.25rem, 4.2vw, 3.45rem);
   line-height: 1.15;
   margin: 0 0 1.2rem;
-  color: #ffffff;
+  color: #3a2112;
   letter-spacing: -0.015em;
 }
 
 .hero-subtitle {
   font-size: 1.04rem;
-  color: var(--cream-200);
+  color: #6b4c35;
   max-width: 540px;
   margin: 0 0 2rem;
 }

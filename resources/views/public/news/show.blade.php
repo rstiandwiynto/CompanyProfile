@@ -9,7 +9,7 @@
         <a href="{{ route('news.index', ['kategori' => $article->category?->slug]) }}" class="news-cat-badge" style="text-decoration: none;">
           {{ $article->category?->name }}
         </a>
-        <span style="font-size: 0.88rem; color: var(--cream-200); font-weight: 600;">
+        <span style="font-size: 0.88rem; color: #6b4c35; font-weight: 600;">
           {{ $article->published_at?->translatedFormat('d F Y') }}
           @if($article->author)
             • Oleh {{ $article->author->name }}
